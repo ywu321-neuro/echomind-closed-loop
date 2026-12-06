@@ -11,7 +11,7 @@ with our hackathon sponsor **[Openwater](https://github.com/OpenwaterHealth)**. 
   ([Open-Motion app](https://github.com/OpenwaterHealth/openmotion-bloodflow-app))
 - **Open-LIFU**: low-intensity focused ultrasound that stimulates a chosen brain spot without surgery
 
-**Try it online:** [project page](https://ywu321-neuro.github.io/echomind-closed-loop/) · [replay demo](https://ywu321-neuro.github.io/echomind-closed-loop/demo/closed_loop_replay.html) · [pitch page](https://ywu321-neuro.github.io/echomind-closed-loop/pitch/closed_loop_pitch.html) · [slides (PDF)](https://ywu321-neuro.github.io/echomind-closed-loop/Closed-Loop%20LIFU%20Deck_final_v3.pdf)
+**Try it online:** [project page](https://ywu321-neuro.github.io/echomind-closed-loop/) · [replay demo](https://ywu321-neuro.github.io/echomind-closed-loop/demo/closed_loop_replay.html) · [pitch page](https://ywu321-neuro.github.io/echomind-closed-loop/pitch/closed_loop_pitch.html) · [slides (PDF)](https://ywu321-neuro.github.io/echomind-closed-loop/pitch/Closed-Loop%20LIFU%20Deck_final_v3.pdf)
 
 > **Research prototype.** No ultrasound was fired: the controller runs in dry-run mode on recorded
 > data. Not a medical device, not evaluated for diagnosis or treatment. Results come from a handful
@@ -64,9 +64,8 @@ In a clinic, seizures captured by the care team would be added to the model (pro
 | `workload/` | Workload decoders on public data (Tufts fNIRS2MW, PhysioNet mental-fnirs) and transfer to Open-Motion |
 | `nback_task/` | Browser n-back task with movement prompts, labelling, per-session analysis, the movement-injection test |
 | `demo/` | Replay demo: real recordings through the controller, with calibration, choice and seizure-watch steps. Open `demo/closed_loop_replay.html` in a browser (works offline) or online via the link above |
-| `pitch/closed_loop_pitch.html` | Pitch page: story, evidence, script, judge Q&A |
 | `openmotion data collection/cog vs scroll/analysis/` | First pilot: scrolling vs a cognitive task vs rest |
-| `Closed-Loop LIFU Deck_final_v3.pptx` / `.pdf` | Final presentation |
+| `pitch/` | The final slides (`Closed-Loop LIFU Deck_final_v3.pptx` / `.pdf`) and the pitch page (`closed_loop_pitch.html`: story, evidence, script, judge Q&A) |
 
 Each folder's README has the exact commands.
 
