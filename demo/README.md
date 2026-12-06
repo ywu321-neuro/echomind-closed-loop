@@ -1,5 +1,7 @@
 # Closed-loop replay demo
 
+**▶ [Open the live demo](https://ywu321-neuro.github.io/echomind-closed-loop/demo/closed_loop_replay.html)** (GitHub shows `.html` files as source code; this link runs the page). Or download `closed_loop_replay.html` and open it in any browser, offline.
+
 `closed_loop_replay.html` plays real Open-Motion recordings through the actual controller code
 (`motion_lifu`, dry-run backend: no ultrasound) and shows what the sensor sees, what the movement check
 detects every 0.25 s, the engagement reading, and the ultrasound decision. One self-contained file: open
