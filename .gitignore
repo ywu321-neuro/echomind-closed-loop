@@ -4,6 +4,8 @@
 /*
 !/.gitignore
 !/README.md
+!/index.html
+!/.nojekyll
 !/LICENSE
 !/requirements.txt
 !/motion_lifu/

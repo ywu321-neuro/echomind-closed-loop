@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ECHOMIND · Closed-Loop LIFU</title>
+<meta name="description" content="A closed-loop system that monitors cognitive state with Open-Motion and lets you choose: enhance with openLIFU, rest, or ask for help.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+/* Landing page for the GitHub Pages site: what the project is, then the three things to open. Same palette as the deck. */
+:root {
+  --bg: #f3f5f7; --surface: #fcfdfe; --line: #d9dfe6; --ink: #13202b; --muted: #4a5663;
+  --teal: #0e7480; --red: #b3263e;
+  --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --body: "Source Sans 3", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0f1419; --surface: #161d24; --line: #26303a; --ink: #e6ebf0; --muted: #93a0ad; --teal: #48bcc6; --red: #f0687d; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 var(--body); padding: 48px 16px 64px; }
+main { max-width: 880px; margin: 0 auto; display: grid; gap: 32px; }
+.eyebrow { font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--red); }
+h1 { font-family: var(--display); font-size: clamp(34px, 6vw, 54px); line-height: 1.05; margin: 8px 0 0; text-wrap: balance; }
+.lede { font-size: 19px; color: var(--muted); max-width: 62ch; margin: 0; }
+.team { margin: 0; font-weight: 600; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.card { display: grid; gap: 6px; align-content: start; padding: 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; color: inherit; text-decoration: none; }
+.card:hover, .card:focus-visible { border-color: var(--teal); }
+.card:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+.card h2 { font-family: var(--display); font-size: 22px; margin: 0; }
+.card p { margin: 0; color: var(--muted); font-size: 15px; }
+.card .go { color: var(--teal); font-weight: 600; font-size: 15px; }
+h3 { font-family: var(--display); font-size: 20px; margin: 0 0 8px; }
+ol { margin: 0; padding-left: 20px; color: var(--muted); }
+.note { font-size: 14px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 16px; margin: 0; }
+a { color: var(--teal); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="eyebrow">ECHOMIND · Open-Motion × openLIFU</div>
+    <h1>Brain signals you can trust, stimulation you choose</h1>
+  </header>
+  <p class="lede">A closed-loop system that monitors your cognitive state with Openwater’s Open-Motion forehead sensor and leaves the choice to you: enhance with openLIFU focused ultrasound, rest, or ask for help. The hard part we tackled: rejecting the movement artifacts that fool non-invasive brain signals.</p>
+  <p class="team">Amy Wu · Sophie Hsu · Eliza Yang · Burcu Kucukoglu</p>
+
+  <div class="cards">
+    <a class="card" href="demo/closed_loop_replay.html">
+      <h2>Replay demo</h2>
+      <p>Real Open-Motion recordings through our controller: movement calibration, the Enhance / Rest / Ask-for-help prompt, and the clinic seizure watch.</p>
+      <span class="go">Open the demo →</span>
+    </a>
+    <a class="card" href="pitch/closed_loop_pitch.html">
+      <h2>Pitch page</h2>
+      <p>The story, every result with what it means, the slide-by-slide script and likely questions.</p>
+      <span class="go">Read the pitch →</span>
+    </a>
+    <a class="card" href="Closed-Loop%20LIFU%20Deck_final_v3.pdf">
+      <h2>Slides</h2>
+      <p>The final deck as a PDF, ten slides.</p>
+      <span class="go">Open the slides →</span>
+    </a>
+  </div>
+
+  <section>
+    <h3>Trying the demo</h3>
+    <ol>
+      <li>It opens on Sophie at step 1: press Play to watch her movement calibration.</li>
+      <li>Step 4, Session: when engagement stays low for a minute, the replay stops and asks you to choose.</li>
+      <li>Switch the setting to Clinic, then step 2: a simulated seizure raises an alert asking whether it is real.</li>
+    </ol>
+  </section>
+
+  <p class="note">Research prototype from a neurotech hackathon, October 2026. No ultrasound was fired: the controller runs in dry-run mode on recorded data. Not a medical device. Code, results and how to run them: <a href="https://github.com/ywu321-neuro/echomind-closed-loop">github.com/ywu321-neuro/echomind-closed-loop</a>.</p>
+</main>
+</body>
+</html>
