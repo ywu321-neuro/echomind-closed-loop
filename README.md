@@ -1,11 +1,15 @@
-# ECHOMIND · closed-loop Open-Motion × openLIFU
+# ECHOMIND · closed-loop Open-Motion × Open-LIFU
 
-A closed-loop system that monitors your cognitive state with [Open-Motion](https://github.com/OpenwaterHealth/openmotion-bloodflow-app),
-Openwater's wearable forehead blood-flow sensor, and leaves the choice to you: **enhance** with
-[openLIFU](https://github.com/OpenwaterHealth) focused ultrasound, **rest**, or **ask for help**.
+A closed-loop system that monitors your cognitive state with Open-Motion and leaves the choice to you:
+**enhance** with Open-LIFU focused ultrasound, **rest**, or **ask for help**.
 The hard part we tackled: rejecting the movement artifacts that fool non-invasive brain signals.
 
-Built at a neurotech hackathon, October 24–25, 2026, by **Amy Wu, Sophie Hsu, Eliza Yang and Burcu Kucukoglu**.
+Built at a neurotech hackathon, October 24–25, 2026, by **Amy Wu, Sophie Hsu, Eliza Yang and Burcu Kucukoglu**,
+with our hackathon sponsor **[Openwater](https://github.com/OpenwaterHealth)**. Both devices are Openwater products:
+
+- **Open-Motion**: a wearable forehead sensor that reads blood flow (BFI) and blood volume (BVI) with laser light
+  ([Open-Motion app](https://github.com/OpenwaterHealth/openmotion-bloodflow-app))
+- **Open-LIFU**: low-intensity focused ultrasound that stimulates a chosen brain spot without surgery
 
 **Try it online:** [project page](https://ywu321-neuro.github.io/echomind-closed-loop/) · [replay demo](https://ywu321-neuro.github.io/echomind-closed-loop/demo/closed_loop_replay.html) · [pitch page](https://ywu321-neuro.github.io/echomind-closed-loop/pitch/closed_loop_pitch.html) · [slides (PDF)](https://ywu321-neuro.github.io/echomind-closed-loop/Closed-Loop%20LIFU%20Deck_final_v3.pdf)
 
@@ -33,7 +37,7 @@ Open-Motion (BFI = blood flow, BVI = blood volume, 2×8 cameras, 40 Hz)
       big movement held → seizure alert; any movement → stop stimulation
   → engagement read only from movement-free signal (flagged stretches cut ±1 s and bridged)
   → low engagement for a minute → the person chooses: Enhance · Rest · Ask for help
-  → openLIFU (dry run): 10 s bursts, only while still
+  → Open-LIFU (dry run): 10 s bursts, only while still
 ```
 
 Before use: a 3-minute **movement calibration** (rest, small and big movements) builds a personal
@@ -56,7 +60,7 @@ In a clinic, seizures captured by the care team would be added to the model (pro
 
 | Path | What it is |
 |---|---|
-| `motion_lifu/` | Movement classifier, safety policy and closed-loop controller (dry-run openLIFU backend), tests |
+| `motion_lifu/` | Movement classifier, safety policy and closed-loop controller (dry-run Open-LIFU backend), tests |
 | `workload/` | Workload decoders on public data (Tufts fNIRS2MW, PhysioNet mental-fnirs) and transfer to Open-Motion |
 | `nback_task/` | Browser n-back task with movement prompts, labelling, per-session analysis, the movement-injection test |
 | `demo/` | Replay demo: real recordings through the controller, with calibration, choice and seizure-watch steps. Open `demo/closed_loop_replay.html` in a browser (works offline) or online via the link above |
@@ -86,7 +90,7 @@ Public datasets, downloaded into `public_datasets/`:
 
 ## Acknowledgements
 
-Openwater for Open-Motion, openLIFU and the hackathon hardware; the Tufts HCI Lab (fNIRS2MW,
+Openwater, our hackathon sponsor, for Open-Motion, Open-LIFU and the hackathon hardware; the Tufts HCI Lab (fNIRS2MW,
 Huang et al., NeurIPS 2021) and PhysioNet for open data; and everyone who wore the headset for us.
 
 ## License
