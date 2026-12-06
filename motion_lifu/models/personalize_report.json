@@ -1,0 +1,20 @@
+{
+  "others only": {
+    "4-state balanced accuracy": 0.582,
+    "rest vs moving balanced accuracy": 0.974,
+    "big-movement recall": 0.441,
+    "pairs": 6
+  },
+  "others + own calibration": {
+    "4-state balanced accuracy": 0.695,
+    "rest vs moving balanced accuracy": 0.989,
+    "big-movement recall": 0.694,
+    "pairs": 6
+  },
+  "own calibration only": {
+    "4-state balanced accuracy": 0.61,
+    "rest vs moving balanced accuracy": 0.989,
+    "big-movement recall": 0.609,
+    "pairs": 6
+  }
+}

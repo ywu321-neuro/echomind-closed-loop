@@ -1,0 +1,778 @@
+<title>Closed-Loop Replay</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: control-room console. Header with recording + transport; left = live signal and full-session timeline; right = the decision stack (ultrasound status, motion state, engagement, log). A prompt card asks the person to choose. Single dark look on purpose: it is shown on a projector. */
+:root {
+  color-scheme: dark;
+  --bg: #0f1419;
+  --panel: #161d24;
+  --line: #26303a;
+  --fg: #e6ebf0;
+  --muted: #93a0ad;
+  --bfi: #3987e5;      /* series 1 */
+  --bvi: #d95926;      /* series 2 */
+  --st-rest: #5d6975;
+  --st-small: #199e70;
+  --st-big: #d55181;
+  --st-headset: #9085e9;
+  --ok: #0ca30c;       /* sonicating */
+  --warn: #fab219;     /* paused / asking */
+  --serious: #ec835a;  /* hold, re-check targeting */
+  --crit: #d03b3b;     /* aborted / alert */
+  --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --body: "Source Sans 3", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 15px; line-height: 1.45;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 20px 28px;
+}
+.wrap { max-width: 1320px; margin: 0 auto; display: grid; gap: 16px; }
+header { display: grid; gap: 12px; }
+.headrow { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: flex-end; justify-content: space-between; }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--display); font-size: clamp(22px, 3vw, 32px); font-weight: 700; margin: 2px 0 0; text-wrap: balance; }
+.sub { color: var(--muted); font-size: 14px; max-width: 80ch; }
+.controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.seg button { background: transparent; color: var(--muted); border: 0; padding: 8px 12px; font: 600 14px var(--body); cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: var(--panel); color: var(--fg); }
+.play { background: var(--fg); color: var(--bg); border: 0; border-radius: 8px; padding: 8px 16px; font: 700 14px var(--body); cursor: pointer; min-width: 84px; }
+button:focus-visible { outline: 2px solid var(--bfi); outline-offset: 2px; }
+.clock { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 14px; color: var(--muted); min-width: 108px; }
+
+.main { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 16px; }
+@media (max-width: 900px) { .main { grid-template-columns: minmax(0, 1fr); } }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: grid; gap: 10px; min-width: 0; }
+.panel h2 { font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0; }
+.left { display: grid; gap: 16px; min-width: 0; }
+canvas { width: 100%; display: block; }
+#sig { height: 240px; }
+#tl { height: 176px; cursor: pointer; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--muted); }
+.key { display: inline-flex; align-items: center; gap: 6px; }
+.sw { width: 14px; height: 4px; border-radius: 2px; display: inline-block; }
+.sw.box { height: 10px; width: 10px; border-radius: 2px; }
+
+.right { display: grid; gap: 16px; align-content: start; min-width: 0; }
+.status { border-radius: 10px; padding: 16px; display: grid; gap: 4px; border: 2px solid var(--line); background: var(--panel); }
+.status .word { font-family: var(--display); font-size: 30px; font-weight: 700; letter-spacing: 0.01em; }
+.status .why { font-size: 14px; color: var(--fg); }
+.status .meta { font-family: var(--mono); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.bars { display: grid; gap: 6px; }
+.bar { display: grid; grid-template-columns: 72px minmax(0, 1fr) 44px; gap: 8px; align-items: center; font-size: 13px; }
+.bar .track { height: 10px; background: var(--bg); border-radius: 5px; overflow: hidden; }
+.bar .fill { display: block; height: 100%; border-radius: 5px; }
+.bar .pct { font-family: var(--mono); font-variant-numeric: tabular-nums; text-align: right; color: var(--muted); }
+.bar.on .lbl { color: var(--fg); font-weight: 600; }
+.gauge { height: 14px; background: linear-gradient(90deg, var(--st-rest), var(--bvi)); border-radius: 7px; position: relative; }
+.gauge.stale { opacity: 0.4; }
+.gauge .needle { position: absolute; top: -4px; width: 4px; height: 22px; background: var(--fg); border-radius: 2px; transform: translateX(-2px); }
+.gauge .low { position: absolute; top: -2px; width: 2px; height: 18px; background: var(--warn); }
+.gauge-scale { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
+.wl-read { font-size: 14px; }
+.wl-note { font-size: 12px; color: var(--muted); }
+.log { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 13px; max-height: 190px; overflow-y: auto; }
+.log li { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 8px; }
+.log .t { font-family: var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.log .empty { color: var(--muted); grid-template-columns: 1fr; }
+footer { font-size: 13px; color: var(--muted); max-width: 100ch; }
+
+.ask { position: fixed; inset: 0; background: rgba(5, 8, 11, 0.62); display: grid; place-items: center;
+  padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); z-index: 20; }
+.ask[hidden] { display: none; }
+.ask-card { background: var(--panel); border: 2px solid var(--warn); border-radius: 14px; padding: 22px; max-width: 520px; width: 100%; display: grid; gap: 12px; }
+.ask-card h2 { font-family: var(--display); font-size: 26px; margin: 0; text-wrap: balance; }
+.ask-card p { margin: 0; }
+.ask-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.ask-actions button { flex: 1 1 180px; border-radius: 10px; padding: 12px 14px; font: 700 15px var(--body); cursor: pointer; border: 2px solid var(--line); background: var(--bg); color: var(--fg); text-align: left; }
+.ask-actions button small { display: block; font-weight: 400; color: var(--muted); font-size: 13px; margin-top: 2px; }
+.ask-actions #askEnhance { border-color: var(--ok); }
+.muted { color: var(--muted); font-size: 13px; }
+.flowrow { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+.flowrow .lbl { font-family: var(--mono); font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+.steps { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.steps button { background: var(--panel); color: var(--muted); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px;
+  font: 600 14px var(--body); cursor: pointer; display: inline-flex; gap: 8px; align-items: baseline; }
+.steps button .n { font-family: var(--mono); font-size: 12px; }
+.steps button[aria-pressed="true"] { color: var(--fg); border-color: var(--fg); }
+.steps button:disabled { opacity: 0.4; cursor: not-allowed; }
+.steps .eng { margin-left: auto; }
+.calib h3 { margin: 0; font-family: var(--display); font-size: 20px; }
+.calib p { margin: 0; font-size: 14px; }
+.tasks { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 13px; }
+.tasks li { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 6px; color: var(--muted); }
+.tasks li.now { color: var(--fg); font-weight: 600; }
+.tasks li.done { color: var(--fg); }
+.tasks .mark { font-family: var(--mono); }
+.result { border-top: 1px solid var(--line); padding-top: 8px; }
+.watch { border: 2px solid var(--line); }
+.watch.alert { border-color: var(--crit); }
+.watch .word { font-family: var(--display); font-size: 20px; font-weight: 700; }
+.ask-actions #askHelp { border-color: var(--st-headset); }
+.ask.alarm .ask-card { border-color: var(--crit); }
+.ask-actions #alarmOk { border-color: var(--ok); }
+.ask-actions #alarmHelp { border-color: var(--crit); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Open-Motion + openLIFU · calibrate → monitor → you choose · replay of real recordings</div>
+    <div class="flowrow">
+      <span class="lbl">Person</span><div class="seg" id="people" role="group" aria-label="Person"></div>
+      <span class="lbl">Setting</span><div class="seg" id="settings" role="group" aria-label="Setting">
+        <button type="button" id="set-personal">Personal use</button>
+        <button type="button" id="set-clinic">Clinic</button>
+      </div>
+    </div>
+    <ol class="steps" id="steps" aria-label="Steps"></ol>
+    <div class="headrow">
+      <div>
+        <h1 id="title">Motion protocol</h1>
+        <div class="sub" id="subtitle"></div>
+      </div>
+      <div class="controls">
+        <button class="play" id="play" type="button">Play</button>
+        <div class="seg" id="speeds" role="group" aria-label="Playback speed"></div>
+        <span class="clock" id="clock">0:00 / 0:00</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="main">
+    <div class="left">
+      <section class="panel">
+        <h2>What Open-Motion sees · last 40 s</h2>
+        <canvas id="sig" aria-label="Blood flow and blood volume signals over the last 40 seconds, with protocol blocks, movement and ultrasound bursts"></canvas>
+        <div class="legend">
+          <span class="key"><span class="sw" style="background:var(--bfi)"></span>BFI blood flow</span>
+          <span class="key"><span class="sw" style="background:var(--bvi)"></span>BVI blood volume</span>
+          <span class="key"><span class="sw box" style="background:var(--ok)"></span>ultrasound on (simulated)</span>
+          <span class="key">signals scaled within the recording</span>
+        </div>
+      </section>
+      <section class="panel">
+        <h2>Whole session · click to jump</h2>
+        <canvas id="tl" aria-label="Whole-session timeline: protocol blocks, movement detected, ultrasound and choices, and the engagement reading"></canvas>
+        <div class="legend">
+          <span class="key"><span class="sw box" style="background:var(--st-rest)"></span>rest</span>
+          <span class="key"><span class="sw box" style="background:var(--st-small)"></span>small movement</span>
+          <span class="key"><span class="sw box" style="background:var(--st-big)"></span>big movement</span>
+          <span class="key"><span class="sw box" style="background:var(--st-headset)"></span>headset moved</span>
+          <span class="key"><span class="sw box" style="background:var(--warn)"></span>asked to choose</span>
+        </div>
+      </section>
+    </div>
+
+    <div class="right">
+      <section class="panel calib" id="calib" hidden></section>
+      <section class="status" id="status" aria-live="polite">
+        <span class="eyebrow">Ultrasound</span>
+        <span class="word" id="word">MONITORING</span>
+        <span class="why" id="why"></span>
+        <span class="meta" id="meta"></span>
+      </section>
+      <section class="panel watch" id="watch" hidden>
+        <h2>Seizure watch · clinic</h2>
+        <span class="word" id="watchWord"></span>
+        <span class="muted" id="watchWhy"></span>
+      </section>
+      <section class="panel">
+        <h2 id="moveTitle">Movement check · every 0.25 s</h2>
+        <div class="bars" id="bars"></div>
+      </section>
+      <section class="panel">
+        <h2>Engagement · 68-person workload model</h2>
+        <div class="gauge" id="gauge"><div class="low" id="lowmark"></div><div class="needle" id="needle"></div></div>
+        <div class="gauge-scale"><span>low concentration</span><span>engaged</span></div>
+        <div class="wl-read" id="wl">Needs 30 s of signal.</div>
+        <div class="wl-note" id="wlnote">Movement is cut out of the signal before reading (1 s each side) and bridged. A reading with more than half its 30 s cut is not trusted.</div>
+      </section>
+      <section class="panel">
+        <h2>Log</h2>
+        <ul class="log" id="log"></ul>
+      </section>
+    </div>
+  </div>
+
+  <footer>Real Open-Motion recordings replayed through the actual controller code (motion_lifu) in dry-run mode: no ultrasound was fired. <b>1 · Calibrate movement</b>: the 9 movements of the motion protocol, 20 s each; during calibration the generic model (trained without this person) is shown. <b>2 · Capture seizures</b> (clinic only): seizures confirmed by the care team are labelled and added to the person's model; shown with a simulated seizure. <b>3 · Calibrate engagement</b>: an easy and a hard block set the direction of the engagement reading. <b>4 · Session</b>: the movement check uses the person's own model (other people + their calibration; Hazel has no calibration recording, so hers is generic). Engagement comes from a model trained only on 68 people in the public Tufts fNIRS2MW dataset, after cutting flagged movement out of the signal. When it stays low for a minute, the person chooses: enhance with openLIFU (10 s bursts, only while still, for 2 minutes), rest, or ask for help. <b>Safety test</b>: the movement rules alone, stimulating whenever still. An illustration of the loop, not a validated treatment rule.</footer>
+</div>
+
+<div class="ask" id="ask" hidden>
+  <div class="ask-card" role="dialog" aria-labelledby="askTitle" aria-describedby="askBody">
+    <span class="eyebrow">Open-Motion noticed</span>
+    <h2 id="askTitle">Low concentration for the last minute</h2>
+    <p id="askBody"></p>
+    <div class="ask-actions">
+      <button type="button" id="askEnhance">Enhance<small>openLIFU may stimulate in 10 s bursts for 2 minutes, only while you are still</small></button>
+      <button type="button" id="askRest">Rest<small>No stimulation. Take a 2-minute break</small></button>
+      <button type="button" id="askHelp">Ask for help<small>Message your clinician or caregiver. No stimulation until they reply</small></button>
+    </div>
+    <p class="muted">The replay pauses until you choose.</p>
+  </div>
+</div>
+
+<div class="ask alarm" id="alarm" hidden>
+  <div class="ask-card" role="alertdialog" aria-labelledby="alarmTitle" aria-describedby="alarmBody">
+    <span class="eyebrow" id="alarmEyebrow">Seizure watch</span>
+    <h2 id="alarmTitle">Possible seizure: is it real?</h2>
+    <p id="alarmBody"></p>
+    <div class="ask-actions">
+      <button type="button" id="alarmOk">No, false alarm<small id="alarmOkNote">I'm OK; re-seat the headset if needed, monitoring continues</small></button>
+      <button type="button" id="alarmHelp">Yes, get help<small id="alarmHelpNote"></small></button>
+    </div>
+    <p class="muted" id="alarmNote"></p>
+  </div>
+</div>
+
+<script>
+const DATA = /*REPLAY_DATA*/null;
+const STATES = ["rest", "small", "big", "headset"];
+const STATE_LABEL = { rest: "rest", small: "small movement", big: "big movement", headset: "headset moved" };
+const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const C = {};
+["--bg", "--panel", "--line", "--fg", "--muted", "--bfi", "--bvi", "--st-rest", "--st-small", "--st-big", "--st-headset",
+ "--ok", "--warn", "--serious", "--crit"].forEach((k) => (C[k.slice(2)] = css(k)));
+const ST_COL = { rest: C["st-rest"], small: C["st-small"], big: C["st-big"], headset: C["st-headset"] };
+const SPEEDS = [1, 4, 10, 30];
+const CHOICE_MIN = Math.round(DATA.choice_s / 60);
+const CHECKIN_S = 5;  // movement or headset displacement this long, unbroken -> "Are you OK?"
+// what the person is asked to do in each 20 s calibration block (motion protocol)
+const TASKS = {
+  "still": "Sit still, eyes open, breathing normally. The sensor settles in the first minutes, so a longer still start helps.",
+  "sneeze": "Sneeze, or act a sneeze, a few times.",
+  "head turn": "Turn your head left and right at a steady pace.",
+  "nod": "Nod slowly, up and down.",
+  "seizure-like shaking": "Acted shaking of the whole body.",
+  "yawn": "Yawn, or act a yawn.",
+  "body adjust": "Shift in the chair, as if getting comfortable.",
+  "headset adjust": "Re-seat the headset, following the fitting guide.",
+  "talking": "Read the standard passage aloud.",
+};
+const PERSONAL_GAIN = "Why calibrate: on a repeat user (3 sessions of this protocol), adding his own calibration to the other people's data raised accuracy over the 4 movement states from 58% to 70%, and big movements found from 44% to 69%.";
+const STEP_DEF = [
+  { id: "calibrate", n: "1", label: "Calibrate movement" },
+  { id: "seizure", n: "2", label: "Capture seizures", clinic: true },
+  { id: "engage", n: "3", label: "Calibrate engagement" },
+  { id: "session", n: "4", label: "Session" },
+  { id: "safety", n: "", label: "Safety test", eng: true },
+];
+const MODE_OF = { calibrate: "calib", seizure: "calib", engage: "calib", session: "choice", safety: "gate" };
+const PEOPLE = ["amy", "sophie", "hazel", "eliza"].filter((p) => DATA.recordings.some((r) => r.person === p));
+const cap = (s) => s[0].toUpperCase() + s.slice(1);
+
+let rec = DATA.recordings[0], t = 0, speed = 10, playing = false, last = null, mode = "gate";
+let person = PEOPLE.includes("sophie") ? "sophie" : PEOPLE[0], setting = "personal", stage = "calibrate";
+const choices = {};                                 // recording id -> {prompt index: "enhance" | "rest" | "help"}
+const alarmAnswers = {};                            // recording id -> "ok" | "help"
+const myChoices = () => (choices[rec.id] = choices[rec.id] || {});
+
+function fmt(s) { s = Math.max(0, s); return `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`; }
+function idxAt(arr, time, key = (d) => d.t) {
+  let lo = 0, hi = arr.length - 1, ans = -1;
+  while (lo <= hi) { const m = (lo + hi) >> 1; if (key(arr[m]) <= time) { ans = m; lo = m + 1; } else hi = m - 1; }
+  return ans;
+}
+function recFor(p, st) {
+  const by = (k) => DATA.recordings.find((r) => r.person === p && r.stage === k);
+  if (st === "calibrate" || st === "seizure") return by(st);
+  if (st === "safety") return by("calibrate") ?? by("session");
+  return by("session");
+}
+const blockSpan = (r, label) => r.truth.find((b) => b.label === label);
+function startTime(r) {
+  if (stage === "calibrate") return 0;
+  if (stage === "seizure") return Math.min(15, r.duration / 2);
+  if (stage === "engage") { const b = blockSpan(r, "0-back"); return b ? Math.max(0, b.start - 2) : 0; }
+  if (stage === "safety") return r.stage === "calibrate" ? 21 : 60;
+  return r.prompts.length ? Math.max(0, r.prompts[0].t - 20) : 60;
+}
+function stageEnd() {
+  const b = stage === "engage" && blockSpan(rec, "2-back");
+  return b ? b.end : rec.duration;
+}
+function go(p, st) {
+  person = p; stage = st === "seizure" && setting !== "clinic" ? "calibrate" : st;
+  if (!recFor(person, stage)) stage = recFor(person, "calibrate") ? "calibrate" : "engage";
+  rec = recFor(person, stage); mode = MODE_OF[stage]; t = startTime(rec); playing = false; render();
+}
+
+// ---------- seizure watch: abort (shaking rule) or check-in (sustained movement / headset) ----------
+function checkinTime() {
+  let run = 0;
+  for (const d of rec.decisions) {
+    if (!d.p) return null;
+    const warm = !d.blocked.includes("warmed_up");
+    run = warm && d.p[2] + d.p[3] >= 0.5 ? run + 0.25 : 0;  // P(headset moved) + P(big movement), after warm-up
+    if (run >= CHECKIN_S) return d.t;
+  }
+  return null;
+}
+function alarm() {
+  if (!(mode === "choice" || stage === "seizure")) return null;
+  const ab = abortTime(), ci = checkinTime();
+  if (ab !== null && (ci === null || ab <= ci)) return { t: ab, kind: "abort" };
+  return ci !== null ? { t: ci, kind: "checkin" } : null;
+}
+function pendingAlarm() {
+  const a = alarm();
+  return a && a.t <= t && alarmAnswers[rec.id] === undefined ? a : null;
+}
+function answerAlarm(ans) {
+  if (!pendingAlarm()) return;
+  alarmAnswers[rec.id] = ans;
+  document.getElementById("alarm").hidden = true;
+  playing = true; last = null; requestAnimationFrame(tick); render();
+}
+document.getElementById("alarmOk").onclick = () => answerAlarm("ok");
+document.getElementById("alarmHelp").onclick = () => answerAlarm("help");
+
+// ---------- prompts and choices ----------
+function pendingPrompt() {
+  if (mode !== "choice") return -1;
+  return rec.prompts.findIndex((p, k) => p.t <= t && myChoices()[k] === undefined);
+}
+function activeWindow(time) {
+  if (mode !== "choice") return null;
+  const k = rec.prompts.findIndex((p, k) => p.t <= time && time < p.end && myChoices()[k] !== undefined);
+  return k < 0 ? null : { k, p: rec.prompts[k], choice: myChoices()[k] };
+}
+function enhanceDecisionAt(time) {
+  const w = activeWindow(time);
+  if (!w || w.choice !== "enhance") return null;
+  const i = idxAt(w.p.enhance, time);
+  return i < 0 ? null : w.p.enhance[i];
+}
+// was the ultrasound on at this decision time (in the view being shown)?
+function onAt(d) {
+  if (mode === "calib") return false;
+  if (mode === "gate") return !!d.on;
+  const e = enhanceDecisionAt(d.t);
+  return !!(e && e.on);
+}
+function choose(c) {
+  const k = pendingPrompt();
+  if (k < 0) return;
+  myChoices()[k] = c;
+  document.getElementById("ask").hidden = true;
+  playing = true; last = null; requestAnimationFrame(tick); render();
+}
+document.getElementById("askEnhance").onclick = () => choose("enhance");
+document.getElementById("askRest").onclick = () => choose("rest");
+document.getElementById("askHelp").onclick = () => choose("help");
+
+// ---------- controls ----------
+const peopleEl = document.getElementById("people");
+PEOPLE.forEach((p) => {
+  const b = document.createElement("button"); b.type = "button"; b.textContent = cap(p); b.id = `person-${p}`;
+  b.onclick = () => go(p, stage);
+  peopleEl.appendChild(b);
+});
+const stepsEl = document.getElementById("steps");
+STEP_DEF.forEach((st) => {
+  const li = document.createElement("li"); if (st.eng) li.className = "eng";
+  const b = document.createElement("button"); b.type = "button"; b.id = `step-${st.id}`;
+  b.innerHTML = st.n ? `<span class="n">${st.n}</span>${st.label}` : st.label;
+  b.onclick = () => go(person, st.id);
+  li.appendChild(b); stepsEl.appendChild(li);
+});
+["personal", "clinic"].forEach((k) => {
+  document.getElementById(`set-${k}`).onclick = () => { setting = k; go(person, stage); };
+});
+const spEl = document.getElementById("speeds");
+SPEEDS.forEach((s) => {
+  const b = document.createElement("button"); b.type = "button"; b.textContent = `${s}×`; b.id = `speed-${s}`;
+  b.onclick = () => { speed = s; render(); };
+  spEl.appendChild(b);
+});
+document.getElementById("play").onclick = () => {
+  if (pendingPrompt() >= 0 || pendingAlarm()) return;
+  if (t >= stageEnd() - 0.1) t = stage === "engage" ? startTime(rec) : 0;
+  playing = !playing; last = null; if (playing) requestAnimationFrame(tick); render();
+};
+document.getElementById("tl").addEventListener("click", (e) => {
+  const r = e.currentTarget.getBoundingClientRect();
+  const x = (e.clientX - r.left - TL.left) / (r.width - TL.left - TL.right);
+  t = Math.min(rec.duration, Math.max(0, x * rec.duration)); render();
+});
+
+function tick(ts) {
+  if (!playing) return;
+  if (last !== null) t += ((ts - last) / 1000) * speed;
+  last = ts;
+  if (t >= stageEnd()) { t = stageEnd(); playing = false; }
+  if (pendingPrompt() >= 0) { t = rec.prompts[pendingPrompt()].t; playing = false; }
+  const pa = pendingAlarm();
+  if (pa) { t = pa.t; playing = false; }
+  render();
+  if (playing) requestAnimationFrame(tick);
+}
+
+// ---------- status ----------
+function abortTime() {
+  const d = rec.decisions.find((x) => x.events.some((e) => e.startsWith("ABORT")));
+  return d ? d.t : null;
+}
+// say so when the recording shows no shaking at the moment of an abort
+function falseNote(ab) {
+  const lab = (rec.truth.find((s) => s.start <= ab && ab < s.end) || {}).label;
+  return lab && /seizure|shaking/.test(lab) ? ""
+    : lab ? ` False alarm: the protocol shows ${lab} here. The 1 s abort rule is set to over-trigger rather than miss shaking.`
+    : ` False alarm: the task had ended, ${Math.round(rec.duration - ab)} s before the recording stopped. The 1 s abort rule is set to over-trigger rather than miss shaking.`;
+}
+function alarmWhy(a) {
+  const paged = setting === "clinic" ? " Care team paged." : "";
+  return a.kind === "abort" ? `Seizure-like shaking at ${fmt(a.t)}. Stimulation off and locked.${paged}`
+    : `Movement or a slipped headset for ${CHECKIN_S} s without a break, at ${fmt(a.t)}. Stimulation is off.${paged}`;
+}
+const helpWhy = () => (setting === "clinic" ? "Care team called to the bedside." : "Caregiver or clinician messaged.");
+function alarmNote(a) {
+  const lab = (rec.truth.find((s) => s.start <= a.t && a.t < s.end) || {}).label;
+  const real = lab && /seizure|shaking/.test(lab);
+  if (a.kind === "abort") return real ? "Replay note: true alarm, the recording shows shaking here." : `Replay note:${falseNote(a.t)}`;
+  return real ? `Replay note: true alarm, the recording shows a simulated seizure here. The ${CHECKIN_S} s check-in rule was set after seeing this recording.`
+    : `Replay note: false alarm, the recording shows ${lab || "the end of the task"} here.`;
+}
+function calibStatus(time, d) {
+  const a = stage === "seizure" ? alarm() : null;
+  if (a && a.t <= time) {
+    const ans = alarmAnswers[rec.id];
+    if (ans === undefined) return { word: "SEIZURE?", col: C.crit, why: alarmWhy(a) };
+    return ans === "help" ? { word: "HELP REQUESTED", col: C.crit, why: helpWhy() }
+      : { word: "FALSE ALARM", col: C.warn, why: "The person confirmed it was not a seizure. Stimulation stays off until the headset is re-seated." };
+  }
+  const what = { engage: "Recording the easy and hard blocks.", seizure: "Recording during clinic monitoring." }[stage] ?? "Recording calibration movements.";
+  return { word: "CALIBRATING", col: C.muted, why: `${what} No stimulation. The ${rec.personal ? "personal" : "generic"} movement model reads: ${STATE_LABEL[d.state]}.` };
+}
+function statusAt(time) {
+  const D = rec.decisions, i = idxAt(D, time), d = D[i];
+  if (!d) return { word: "WARMING UP", col: C.muted, why: "The movement check needs 15 s of signal before it decides." };
+  if (mode === "calib") return calibStatus(time, d);
+  const a = alarm();
+  if (a && a.t <= time && alarmAnswers[rec.id] === undefined) return { word: "SEIZURE?", col: C.crit, why: alarmWhy(a) };
+  if (a && a.kind === "checkin" && a.t <= time && time < a.t + DATA.choice_s && alarmAnswers[rec.id] === "help")
+    return { word: "HELP REQUESTED", col: C.crit, why: helpWhy() };
+  const ab = abortTime();
+  if (ab !== null && ab <= time) {
+    const note = falseNote(ab);
+    if (mode === "gate") return { word: "ABORTED", col: C.crit, why: `Seizure-like shaking at ${fmt(ab)}. High voltage off; locked for the rest of the session.${note}` };
+    return setting === "clinic"
+      ? { word: "SEIZURE ALERT", col: C.crit, why: `Seizure-like shaking at ${fmt(ab)}. Care team paged; stimulation locked for the session.${note}` }
+      : { word: "STOPPED", col: C.crit, why: `Seizure-like shaking at ${fmt(ab)}. Stimulation locked for the session; check on the person.${note}` };
+  }
+  if (mode === "gate") return gateStatus(i, d, d.blocked, d.on);
+  if (pendingPrompt() >= 0) return { word: "YOUR CHOICE?", col: C.warn, why: "Concentration has been low for a minute: enhance, rest or ask for help?" };
+  const w = activeWindow(time);
+  if (w && w.choice === "rest") return { word: "RESTING", col: C.muted, why: `You chose rest: no stimulation until ${fmt(w.p.end)}. Take a break.` };
+  if (w && w.choice === "help") return { word: "HELP REQUESTED", col: C["st-headset"], why: `${setting === "clinic" ? "Your care team has" : "Your clinician or caregiver has"} been messaged. No stimulation until ${fmt(w.p.end)}.` };
+  if (w && w.choice === "enhance") {
+    const e = enhanceDecisionAt(time);
+    if (!e) return { word: "ENHANCE", col: C.muted, why: "Starting: waiting for the first safe moment." };
+    const s = gateStatus(i, d, e.blocked, e.on);
+    return { ...s, why: `Enhance, your choice, until ${fmt(w.p.end)}. ${s.why}` };
+  }
+  return { word: "MONITORING", col: C.muted, why: `No stimulation. If concentration stays low for ${Math.round(DATA.low_for_s)} s, you will be asked.` };
+}
+function gateStatus(i, d, b, on) {
+  if (on) return { word: "SONICATING", col: C.ok, why: "Still and settled: a 10 s burst runs." };
+  if (b.includes("warmed_up")) return { word: "WARMING UP", col: C.muted, why: "The movement check needs 15 s of signal before it decides." };
+  if (b.includes("signal_ok")) return { word: "NO SIGNAL", col: C.serious, why: "Cameras are dropping samples." };
+  if (b.includes("subject_still") || b.includes("settled")) {
+    let k = i; while (k > 0 && rec.decisions[k].state === "rest") k--;
+    const lastMove = rec.decisions[k].state;
+    if (lastMove === "headset") return { word: "HOLD", col: C.serious, why: "Headset may have moved: wait 5 s still and re-check targeting." };
+    if (lastMove === "big") return { word: "STOPPED", col: C.serious, why: "Big movement: wait until it is still for 5 s." };
+    if (d.state !== "rest") return { word: "PAUSED", col: C.warn, why: `Movement detected (${STATE_LABEL[d.state]}). Ultrasound stays off.` };
+    return { word: "SETTLING", col: C.warn, why: "Movement ended. Waiting to be still long enough." };
+  }
+  if (b.includes("cooldown_elapsed")) return { word: "COOLDOWN", col: C.muted, why: "15 s minimum gap between bursts." };
+  if (b.includes("under_session_cap")) return { word: "SESSION CAP", col: C.muted, why: "Burst limit for the session reached." };
+  if (b.includes("brain_state_ok")) return { word: "WAITING", col: C.muted, why: "Outside the window you chose." };
+  return { word: "READY", col: C.ok, why: "All conditions hold." };
+}
+
+// ---------- canvases ----------
+function setup(cv) {
+  const r = cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+  if (cv.width !== Math.round(r.width * dpr) || cv.height !== Math.round(r.height * dpr)) {
+    cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
+  }
+  const g = cv.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return { g, w: r.width, h: r.height };
+}
+const SIG = { left: 8, right: 8, top: 22, bottom: 26 };
+function drawSignal() {
+  const { g, w, h } = setup(document.getElementById("sig"));
+  g.clearRect(0, 0, w, h);
+  const t1 = Math.max(t, 40), t0 = t1 - 40;
+  const X = (s) => SIG.left + ((s - t0) / 40) * (w - SIG.left - SIG.right);
+  const Y = (z) => SIG.top + ((4 - z) / 8) * (h - SIG.top - SIG.bottom);
+  g.font = "12px " + css("--body");
+  rec.truth.forEach((b, k) => {
+    if (b.end < t0 || b.start > t1) return;
+    g.fillStyle = k % 2 ? "rgba(255,255,255,0.035)" : "rgba(255,255,255,0.0)";
+    g.fillRect(X(Math.max(b.start, t0)), SIG.top, X(Math.min(b.end, t1)) - X(Math.max(b.start, t0)), h - SIG.top - SIG.bottom);
+    g.strokeStyle = C.line; g.beginPath(); g.moveTo(X(b.start), SIG.top); g.lineTo(X(b.start), h - SIG.bottom); g.stroke();
+    if (b.start >= t0 - 1) { g.fillStyle = C.muted; g.fillText(b.label, X(Math.max(b.start, t0)) + 4, 14); }
+  });
+  g.strokeStyle = C.line; g.beginPath(); g.moveTo(SIG.left, Y(0)); g.lineTo(w - SIG.right, Y(0)); g.stroke();
+  rec.decisions.forEach((d) => {
+    if (d.t < t0 || d.t > t) return;
+    const x0 = X(d.t - 0.25), dx = Math.max(1, X(d.t) - X(d.t - 0.25));
+    if (onAt(d)) { g.fillStyle = C.ok; g.fillRect(x0, h - SIG.bottom + 8, dx, 8); }
+    if (d.state !== "rest") { g.fillStyle = ST_COL[d.state]; g.fillRect(x0, h - SIG.bottom + 18, dx, 6); }
+  });
+  const tr = rec.trace, i0 = Math.max(0, idxAt(tr.t, t0, (v) => v)), i1 = idxAt(tr.t, t, (v) => v);
+  [["bvi", C.bvi], ["bfi", C.bfi]].forEach(([k, col]) => {
+    g.strokeStyle = col; g.lineWidth = 2; g.beginPath();
+    for (let i = i0; i <= i1; i++) { const x = X(tr.t[i]), y = Y(Math.max(-4, Math.min(4, tr[k][i]))); i === i0 ? g.moveTo(x, y) : g.lineTo(x, y); }
+    g.stroke();
+  });
+  g.lineWidth = 1;
+  g.fillStyle = C.muted; g.fillText(`${fmt(t0)}`, SIG.left, h - 2);
+  const lbl = fmt(t1); g.fillText(lbl, w - SIG.right - g.measureText(lbl).width, h - 2);
+}
+
+const TL = { left: 92, right: 10 };
+function drawTimeline() {
+  const { g, w, h } = setup(document.getElementById("tl"));
+  g.clearRect(0, 0, w, h);
+  const X = (s) => TL.left + (s / rec.duration) * (w - TL.left - TL.right);
+  const rows = [["Protocol", 6, 34], ["Movement", 48, 22], ["Ultrasound", 78, 22], ["Engagement", 108, 52]];
+  g.font = "12px " + css("--body"); g.textBaseline = "middle";
+  rows.forEach(([lab, y, hh]) => { g.fillStyle = C.muted; g.fillText(lab, 0, y + hh / 2); });
+  rec.truth.forEach((b, k) => {
+    g.fillStyle = k % 2 ? "#202a33" : "#1b232b"; g.fillRect(X(b.start), 6, X(b.end) - X(b.start) - 1, 34);
+    g.save(); g.beginPath(); g.rect(X(b.start), 6, X(b.end) - X(b.start) - 2, 34); g.clip();
+    g.fillStyle = C.fg; g.fillText(b.label, X(b.start) + 4, 23); g.restore();
+  });
+  rec.decisions.forEach((d) => { g.fillStyle = ST_COL[d.state]; g.fillRect(X(d.t - 0.25), 48, Math.max(1, X(d.t) - X(d.t - 0.25)), 22); });
+  g.fillStyle = C.bg; g.fillRect(TL.left, 78, w - TL.left - TL.right, 22);
+  if (mode === "choice") {
+    rec.prompts.forEach((p, k) => {
+      const c = myChoices()[k];
+      if (c) {
+        g.fillStyle = c === "enhance" ? "rgba(12,163,12,0.22)" : c === "help" ? "rgba(144,133,233,0.25)" : "rgba(147,160,173,0.22)";
+        g.fillRect(X(p.t), 78, X(p.end) - X(p.t), 22);
+        g.fillStyle = C.fg; g.fillText(c, X(p.t) + 12, 89);
+      }
+      g.fillStyle = C.warn; g.beginPath(); g.moveTo(X(p.t), 78); g.lineTo(X(p.t) + 6, 89); g.lineTo(X(p.t), 100); g.lineTo(X(p.t) - 6, 89); g.fill();
+    });
+  }
+  rec.decisions.forEach((d) => { if (onAt(d)) { g.fillStyle = C.ok; g.fillRect(X(d.t - 0.25), 78, Math.max(1, X(d.t) - X(d.t - 0.25)), 22); } });
+  const ab = abortTime();
+  if (ab !== null) {
+    const lab = mode === "gate" ? "aborted" : mode === "calib" ? "shaking flagged" : setting === "clinic" ? "seizure alert" : "stopped";
+    g.fillStyle = C.crit; g.fillRect(X(ab), 78, X(rec.duration) - X(ab), 22); g.fillStyle = C.fg; g.fillText(lab, X(ab) + 4, 89);
+  }
+  const al = alarm();
+  if (al && al.kind === "checkin") {
+    const x = X(al.t), lbl = "seizure?";
+    g.fillStyle = C.crit; g.beginPath(); g.moveTo(x, 78); g.lineTo(x + 6, 89); g.lineTo(x, 100); g.lineTo(x - 6, 89); g.fill();
+    g.fillStyle = C.fg; g.fillText(lbl, x > w * 0.75 ? x - 9 - g.measureText(lbl).width : x + 9, 89);
+  }
+  const wl = rec.workload, Y = (p) => 108 + (1 - p) * 52, ok = (r) => r[2] <= DATA.max_cut;
+  g.strokeStyle = C.warn; g.setLineDash([3, 3]); g.beginPath(); g.moveTo(TL.left, Y(DATA.low)); g.lineTo(w - TL.right, Y(DATA.low)); g.stroke(); g.setLineDash([]);
+  g.fillStyle = C.muted; g.fillText("low", TL.left - 26, Y(DATA.low));
+  g.strokeStyle = C.bvi; g.lineWidth = 2; g.beginPath();
+  wl.forEach((r, i) => { if (!ok(r)) return; (i && ok(wl[i - 1])) ? g.lineTo(X(r[0]), Y(r[1])) : g.moveTo(X(r[0]), Y(r[1])); });
+  g.stroke(); g.lineWidth = 1;
+  g.fillStyle = C.muted;
+  wl.forEach((r) => { if (!ok(r)) { g.beginPath(); g.arc(X(r[0]), Y(r[1]), 1.6, 0, 2 * Math.PI); g.fill(); } });
+  g.strokeStyle = C.fg; g.lineWidth = 2; g.beginPath(); g.moveTo(X(t), 2); g.lineTo(X(t), h - 2); g.stroke(); g.lineWidth = 1;
+}
+
+// ---------- panels ----------
+function logEntries() {
+  const out = [];
+  const ab = abortTime();
+  rec.decisions.forEach((d) => d.events.forEach((e) => {
+    if (d.t > t) return;
+    if (mode === "gate" || e.startsWith("ABORT") || e.startsWith("RETARGET")) out.push([d.t, e]);
+  }));
+  const al = alarm();
+  if (al && al.t <= t) {
+    out.push([al.t, al.kind === "abort" ? "Seizure watch: shaking rule fired" : `Seizure watch: ${CHECKIN_S} s of movement or headset displacement`]);
+    const ans = alarmAnswers[rec.id];
+    if (ans) out.push([al.t, ans === "ok" ? "Answered: false alarm" : "Answered: real seizure, get help"]);
+  }
+  if (mode === "choice") {
+    rec.prompts.forEach((p, k) => {
+      if (p.t > t) return;
+      out.push([p.t, "Low concentration for 1 minute: asked to choose"]);
+      const c = myChoices()[k];
+      if (c) out.push([p.t, c === "enhance" ? "You chose Enhance" : c === "rest" ? "You chose Rest" : "You asked for help: message sent"]);
+      if (c === "enhance") p.enhance.forEach((d) => d.events.forEach((e) => { if (d.t <= t && !e.startsWith("ABORT") && !e.startsWith("RETARGET")) out.push([d.t, e]); }));
+    });
+  }
+  return out.sort((a, b) => b[0] - a[0]).slice(0, 14);
+}
+
+// ---------- calibration card and seizure watch ----------
+function renderCalib() {
+  const el = document.getElementById("calib");
+  el.hidden = mode !== "calib";
+  if (el.hidden) return;
+  const mark = (cls) => (cls === "done" ? "✓" : cls === "now" ? "▶" : "·");
+  if (stage === "calibrate") {
+    const B = rec.truth, cur = B.findIndex((b) => b.start <= t && t < b.end);
+    const done = t >= B[B.length - 1].end - 0.5;
+    const items = B.map((b, k) => {
+      const cls = done || k < cur ? "done" : k === cur ? "now" : "";
+      return `<li class="${cls}"><span class="mark">${mark(cls)}</span><span>${b.label}${cls === "now" ? ` · ${Math.ceil(b.end - t)} s left` : ""}</span></li>`;
+    }).join("");
+    let now = cur >= 0 ? TASKS[B[cur].label] ?? "" : "Sit comfortably with the headset on.";
+    if (cur >= 0 && /shaking/.test(B[cur].label) && setting === "clinic") now += " Real seizures are added in step 2.";
+    el.innerHTML = `<h2>Step 1 · Movement calibration · about 3 minutes</h2>
+      <h3>${done ? "Calibration recorded" : cur >= 0 ? cap(B[cur].label) : "Get ready"}</h3>
+      <p>${done ? `9 movements recorded. ${cap(person)}'s personal movement model = 6 recordings from 4 other people + this one. During calibration the generic model is shown.` : now}</p>
+      <ol class="tasks">${items}</ol>
+      ${done ? `<p class="result muted">${PERSONAL_GAIN}</p>` : ""}`;
+  } else if (stage === "seizure") {
+    const onset = (rec.truth.find((b) => /seizure/.test(b.label)) || { start: 20 }).start;
+    const after = rec.decisions.filter((d) => d.t >= onset);
+    const first = after.find((d) => d.state !== "rest");
+    const n = {}; after.forEach((d) => (n[d.state] = (n[d.state] || 0) + 1));
+    const top = Object.entries(n).sort((x, y) => y[1] - x[1])[0];
+    const ab = abortTime(), ci = checkinTime();
+    el.innerHTML = `<h2>Step 2 · Seizure capture · clinic only</h2>
+      <h3>${t < onset ? "Still" : "Simulated seizure"}</h3>
+      <p>In the clinic, Open-Motion records alongside the care team's seizure monitoring (for example video-EEG). Seizures they confirm are labelled and added to the person's model, so the alert learns how that person's seizures look on the sensor.</p>
+      <p class="muted">Example: ${cap(person)} acting a seizure from ${fmt(onset)}, a recording no model was trained on.</p>
+      ${t >= onset + 3 && first ? `<p class="result"><b>Before seizure calibration:</b> stimulation would stop ${(first.t - onset).toFixed(1)} s after onset${ab !== null
+        ? `, and the shaking rule fired at ${fmt(ab)}.`
+        : `, but the model reads the shaking mostly as <b>${STATE_LABEL[top[0]]}</b> (the sensor shifted), so the shaking rule does not fire.${ci !== null && t >= ci
+          ? ` The ${CHECKIN_S} s check-in does, at ${fmt(ci)}: a seizure alert asking whether it is real or a false alarm. We set that rule after seeing this recording; with the generic model it raised no check-ins in 5 normal sessions.` : ""} Calibrating on captured seizures is meant to make the shaking rule itself work; not tested yet.`}</p>` : ""}`;
+  } else {
+    const blk = (label) => {
+      const b = blockSpan(rec, label);
+      const v = rec.workload.filter(([tt, , c]) => c <= DATA.max_cut && b.start + 30 <= tt && tt <= Math.min(b.end, t))
+        .map(([, p]) => (rec.flipped ? 1 - p : p));
+      return { b, v: v.length ? v.reduce((x, y) => x + y, 0) / v.length : null, cls: t >= b.end ? "done" : t >= b.start ? "now" : "" };
+    };
+    const easy = blk("0-back"), hard = blk("2-back"), both = easy.cls === "done" && hard.cls === "done";
+    const row = (name, x) => `<li class="${x.cls}"><span class="mark">${mark(x.cls)}</span><span>${name}: ${x.v === null ? "–" : `reading ${Math.round(x.v * 100)}%`}</span></li>`;
+    el.innerHTML = `<h2>Step 3 · Engagement calibration</h2>
+      <h3>${both ? "Direction set" : t < easy.b.end ? "Easy block" : t < hard.b.start ? "Between blocks" : "Hard block"}</h3>
+      <p>An easy block (0-back) and a hard block (2-back), 80 s each, show which way this person's reading moves with load. People differ: in the 68-person data about a third go the other way.</p>
+      <ol class="tasks">${row("Easy · 0-back", easy)}${row("Hard · 2-back", hard)}</ol>
+      ${!both ? "" : easy.v === null || hard.v === null
+        ? `<p class="result">No trusted reading in the ${easy.v === null ? "easy" : "hard"} block: more than half of every window was flagged as movement. In use, that block would be repeated; here the session keeps the default direction.</p>`
+        : `<p class="result">${hard.v >= easy.v
+          ? `${cap(person)}'s reading rises with load: the session uses it as is.`
+          : `${cap(person)}'s reading falls with load: the session flips it.`}</p>`}
+      <p class="muted">These recordings ran 0 → 1 → 2 → 3-back; calibration uses the 0- and 2-back blocks.</p>`;
+  }
+}
+function renderWatch() {
+  const el = document.getElementById("watch");
+  el.hidden = !(setting === "clinic" && stage === "session");
+  if (el.hidden) return;
+  const ab = abortTime(), on = ab !== null && ab <= t;
+  el.classList.toggle("alert", on);
+  const w = document.getElementById("watchWord");
+  w.textContent = on ? "SEIZURE ALERT · care team paged" : "No seizure detected";
+  w.style.color = on ? C.crit : C.fg;
+  document.getElementById("watchWhy").textContent = on ? `At ${fmt(ab)}.${falseNote(ab)}`
+    : `Shown alongside the engagement reading. ${rec.personal ? "Uses this person's calibration movements; no captured seizures yet." : "Uses the generic model."}`;
+}
+
+function render() {
+  document.getElementById("title").textContent = rec.title;
+  document.getElementById("subtitle").textContent = rec.subtitle;
+  PEOPLE.forEach((p) => document.getElementById(`person-${p}`).setAttribute("aria-pressed", String(p === person)));
+  ["personal", "clinic"].forEach((k) => document.getElementById(`set-${k}`).setAttribute("aria-pressed", String(k === setting)));
+  STEP_DEF.forEach((st) => {
+    const b = document.getElementById(`step-${st.id}`);
+    b.parentElement.hidden = !!st.clinic && setting !== "clinic";
+    b.disabled = !recFor(person, st.id);
+    b.title = !b.disabled ? "" : st.id === "calibrate"
+      ? `No calibration recording for ${cap(person)}: her session uses the generic model` : `No recording of this step for ${cap(person)}`;
+    b.setAttribute("aria-pressed", String(st.id === stage));
+  });
+  SPEEDS.forEach((s) => document.getElementById(`speed-${s}`).setAttribute("aria-pressed", String(s === speed)));
+  document.getElementById("play").textContent = playing ? "Pause" : (t >= stageEnd() - 0.1 ? "Replay" : "Play");
+  document.getElementById("moveTitle").textContent = `Movement check · every 0.25 s · ${rec.personal ? "personal" : "generic"} model`;
+  renderCalib(); renderWatch();
+  document.getElementById("clock").textContent = `${fmt(t)} / ${fmt(rec.duration)}`;
+
+  const k = pendingPrompt();
+  const ask = document.getElementById("ask");
+  if (k >= 0) {
+    document.getElementById("askBody").textContent =
+      `Engagement stayed below ${Math.round(DATA.low * 100)}% for the last ${Math.round(DATA.low_for_s)} s of movement-free signal (${fmt(rec.prompts[k].t)}). What would you like for the next ${CHOICE_MIN} minutes?`;
+    if (ask.hidden) { ask.hidden = false; playing = false; document.getElementById("askEnhance").focus(); }
+  } else ask.hidden = true;
+
+  const pa = pendingAlarm(), am = document.getElementById("alarm");
+  if (pa) {
+    ask.hidden = true;
+    const paged = setting === "clinic" ? " Your care team has been paged." : "";
+    document.getElementById("alarmTitle").textContent = pa.kind === "abort" ? "Seizure-like shaking: is it real?" : "Possible seizure: is it real?";
+    document.getElementById("alarmBody").textContent = pa.kind === "abort"
+      ? `Strong shaking at ${fmt(pa.t)}. Stimulation is off and locked for this session.${paged}`
+      : `Movement or a slipped headset for ${CHECKIN_S} s without a break (${fmt(pa.t)}). Stimulation is off.${paged}`;
+    document.getElementById("alarmHelpNote").textContent = setting === "clinic" ? "Call the care team to the bedside" : "Message your caregiver or clinician";
+    document.getElementById("alarmOkNote").textContent = pa.kind === "abort"
+      ? "I'm OK; monitoring continues, stimulation stays locked for this session" : "I'm OK; re-seat the headset if needed, monitoring continues";
+    document.getElementById("alarmNote").textContent = alarmNote(pa);
+    if (am.hidden) { am.hidden = false; playing = false; document.getElementById("alarmOk").focus(); }
+  } else am.hidden = true;
+
+  const s = statusAt(t), st = document.getElementById("status");
+  document.getElementById("word").textContent = s.word;
+  document.getElementById("word").style.color = s.col;
+  st.style.borderColor = s.col;
+  document.getElementById("why").textContent = s.why;
+  const past = rec.decisions.filter((d) => d.t <= t);
+  const onCount = past.filter(onAt).length;
+  const bursts = mode === "gate"
+    ? past.filter((x) => x.events.some((e) => e.startsWith("START burst"))).length
+    : rec.prompts.reduce((n, p, j) => n + (myChoices()[j] === "enhance" ? p.enhance.filter((d) => d.t <= t && d.events.some((e) => e.startsWith("START burst"))).length : 0), 0);
+  document.getElementById("meta").textContent = `${bursts} burst${bursts === 1 ? "" : "s"} · ${(onCount * 0.25).toFixed(1)} s sonicated`;
+
+  const d = rec.decisions[idxAt(rec.decisions, t)];
+  const p = d ? d.p : [0, 0, 0, 0];  // allow, pause, hold, abort
+  const byState = { rest: p[0], small: p[1], headset: p[2], big: p[3] };
+  document.getElementById("bars").innerHTML = STATES.map((st) => `
+    <div class="bar ${d && d.state === st ? "on" : ""}"><span class="lbl">${STATE_LABEL[st]}</span>
+      <span class="track"><span class="fill" style="width:${(byState[st] * 100).toFixed(0)}%;background:${ST_COL[st]}"></span></span>
+      <span class="pct">${d ? Math.round(byState[st] * 100) + "%" : "–"}</span></div>`).join("");
+
+  document.getElementById("lowmark").style.left = `${DATA.low * 100}%`;
+  const raw = (p) => (stage === "engage" && rec.flipped ? 1 - p : p);  // before the direction is set
+  const wi = idxAt(rec.workload, t, (x) => x[0]);
+  const gauge = document.getElementById("gauge"), needle = document.getElementById("needle"), wl = document.getElementById("wl");
+  if (wi < 0) { gauge.classList.add("stale"); needle.style.left = "50%"; wl.textContent = "Needs 30 s of signal."; }
+  else {
+    const [tt, pw, cut] = rec.workload[wi];
+    if (cut <= DATA.max_cut) {
+      gauge.classList.remove("stale"); needle.style.left = `${raw(pw) * 100}%`;
+      wl.textContent = `Engagement ${Math.round(raw(pw) * 100)}% over the last 30 s (${Math.round(cut * 100)}% cut for movement).`;
+    } else {
+      let j = wi; while (j >= 0 && rec.workload[j][2] > DATA.max_cut) j--;
+      gauge.classList.add("stale");
+      needle.style.left = `${raw(j >= 0 ? rec.workload[j][1] : pw) * 100}%`;
+      wl.textContent = j >= 0
+        ? `${Math.round(cut * 100)}% of the last 30 s was movement: not trusted. Holding ${Math.round(raw(rec.workload[j][1]) * 100)}% from ${fmt(rec.workload[j][0])}.`
+        : `${Math.round(cut * 100)}% of the last 30 s was movement: no trusted reading yet.`;
+    }
+  }
+
+  const ev = logEntries();
+  document.getElementById("log").innerHTML = ev.length
+    ? ev.map(([tt, e]) => `<li><span class="t">${fmt(tt)}</span><span>${e}</span></li>`).join("")
+    : `<li class="empty">No events yet.</li>`;
+  drawSignal(); drawTimeline();
+}
+window.addEventListener("resize", render);
+go(person, "calibrate");
+</script>

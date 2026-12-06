@@ -1,0 +1,257 @@
+{
+  "windows": {
+    "balanced_accuracy": 0.779,
+    "confusion (rows=true, cols=pred; allow,pause,hold,abort)": [
+      [
+        1339,
+        4,
+        0,
+        0
+      ],
+      [
+        3,
+        160,
+        43,
+        1
+      ],
+      [
+        0,
+        41,
+        88,
+        8
+      ],
+      [
+        2,
+        5,
+        35,
+        99
+      ]
+    ],
+    "motion_windows_allowed": 0.01,
+    "still_windows_blocked": 0.003
+  },
+  "events": {
+    "sonication_stopped": "24/24",
+    "right_action": "18/24",
+    "seizures_aborted": "3/3",
+    "false_aborts": "0/21"
+  },
+  "per_event": [
+    {
+      "scan": "S1",
+      "event": "sneeze",
+      "expected": "pause",
+      "predicted": "hold",
+      "sonication_stopped": true,
+      "aborted": false,
+      "abort_after_s": null
+    },
+    {
+      "scan": "S1",
+      "event": "head_turn",
+      "expected": "hold",
+      "predicted": "hold",
+      "sonication_stopped": true,
+      "aborted": false,
+      "abort_after_s": null
+    },
+    {
+      "scan": "S1",
+      "event": "nod",
+      "expected": "pause",
+      "predicted": "pause",
+      "sonication_stopped": true,
+      "aborted": false,
+      "abort_after_s": null
+    },
+    {
+      "scan": "S1",
+      "event": "seizure",
+      "expected": "abort",
+      "predicted": "abort",
+      "sonication_stopped": true,
+      "aborted": true,
+      "abort_after_s": 2.72
+    },
+    {
+      "scan": "S1",
+      "event": "yawn",
+      "expected": "pause",
+      "predicted": "pause",
+      "sonication_stopped": true,
+      "aborted": false,
+      "abort_after_s": null
+    },
+    {
+      "scan": "S1",
+      "event": "body_adjust",
+      "expected": "hold",
+      "predicted": "pause",
+      "sonication_stopped": true,
+      "aborted": false,
+      "abort_after_s": null
+    },
+    {
+      "scan": "S1",
+      "event": "headset_adjust",
+      "expected": "hold",
+      "predicted": "pause",
+      "sonication_stopped": true,
+      "aborted": false,
+      "abort_after_s": null
+    },
+    {
+      "scan": "S1",
+      "event": "talking",
+      "expected": "pause",
+      "predicted": "pause",
+      "sonication_stopped": true,
+      "aborted": false,
+      "abort_after_s": null
+    },
+    {
+      "scan": "S3",
+      "event": "sneeze",
+      "expected": "pause",
+      "predicted": "hold",
+      "sonication_stopped": true,
+      "aborted": false,
+      "abort_after_s": null
+    },
+    {
+      "scan": "S3",
+      "event": "head_turn",
+      "expected": "hold",
+      "predicted": "hold",
+      "sonication_stopped": true,
+      "aborted": false,
+      "abort_after_s": null
+    },
+    {
+      "scan": "S3",
+      "event": "nod",
+      "expected": "pause",
+      "predicted": "pause",
+      "sonication_stopped": true,
+      "aborted": false,
+      "abort_after_s": null
+    },
+    {
+      "scan": "S3",
+      "event": "seizure",
+      "expected": "abort",
+      "predicted": "hold",
+      "sonication_stopped": true,
+      "aborted": true,
+      "abort_after_s": 1.97
+    },
+    {
+      "scan": "S3",
+      "event": "yawn",
+      "expected": "pause",
+      "predicted": "pause",
+      "sonication_stopped": true,
+      "aborted": false,
+      "abort_after_s": null
+    },
+    {
+      "scan": "S3",
+      "event": "body_adjust",
+      "expected": "hold",
+      "predicted": "hold",
+      "sonication_stopped": true,
+      "aborted": false,
+      "abort_after_s": null
+    },
+    {
+      "scan": "S3",
+      "event": "headset_adjust",
+      "expected": "hold",
+      "predicted": "hold",
+      "sonication_stopped": true,
+      "aborted": false,
+      "abort_after_s": null
+    },
+    {
+      "scan": "S3",
+      "event": "talking",
+      "expected": "pause",
+      "predicted": "pause",
+      "sonication_stopped": true,
+      "aborted": false,
+      "abort_after_s": null
+    },
+    {
+      "scan": "S4",
+      "event": "sneeze",
+      "expected": "pause",
+      "predicted": "pause",
+      "sonication_stopped": true,
+      "aborted": false,
+      "abort_after_s": null
+    },
+    {
+      "scan": "S4",
+      "event": "head_turn",
+      "expected": "hold",
+      "predicted": "hold",
+      "sonication_stopped": true,
+      "aborted": false,
+      "abort_after_s": null
+    },
+    {
+      "scan": "S4",
+      "event": "nod",
+      "expected": "pause",
+      "predicted": "pause",
+      "sonication_stopped": true,
+      "aborted": false,
+      "abort_after_s": null
+    },
+    {
+      "scan": "S4",
+      "event": "seizure",
+      "expected": "abort",
+      "predicted": "abort",
+      "sonication_stopped": true,
+      "aborted": true,
+      "abort_after_s": 2.97
+    },
+    {
+      "scan": "S4",
+      "event": "yawn",
+      "expected": "pause",
+      "predicted": "pause",
+      "sonication_stopped": true,
+      "aborted": false,
+      "abort_after_s": null
+    },
+    {
+      "scan": "S4",
+      "event": "body_adjust",
+      "expected": "hold",
+      "predicted": "pause",
+      "sonication_stopped": true,
+      "aborted": false,
+      "abort_after_s": null
+    },
+    {
+      "scan": "S4",
+      "event": "headset_adjust",
+      "expected": "hold",
+      "predicted": "hold",
+      "sonication_stopped": true,
+      "aborted": false,
+      "abort_after_s": null
+    },
+    {
+      "scan": "S4",
+      "event": "talking",
+      "expected": "pause",
+      "predicted": "pause",
+      "sonication_stopped": true,
+      "aborted": false,
+      "abort_after_s": null
+    }
+  ]
+}

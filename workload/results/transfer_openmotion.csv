@@ -1,0 +1,85 @@
+rec,detrended,mapping,block,t0,p_high
+switch1,False,"left=AB, right=CD",scroll,20.0,0.7133913673242687
+switch1,False,"left=AB, right=CD",scroll,30.0,0.7678947807311118
+switch1,False,"left=AB, right=CD",task,78.84615384615384,0.27411938723517926
+switch1,False,"left=AB, right=CD",task,88.84615384615384,0.3155013000712662
+switch1,False,"left=AB, right=CD",task,98.84615384615384,0.5743835949148383
+switch1,False,"left=AB, right=CD",task,108.84615384615384,0.6659560953176166
+switch1,False,"left=AB, right=CD",task,118.84615384615384,0.6715416989159846
+switch1,False,"left=AB, right=CD",rest,170.0,0.23177460397007482
+switch1,False,"right=AB, left=CD",scroll,20.0,0.6379705108975545
+switch1,False,"right=AB, left=CD",scroll,30.0,0.7229330994853898
+switch1,False,"right=AB, left=CD",task,78.84615384615384,0.25109217459143607
+switch1,False,"right=AB, left=CD",task,88.84615384615384,0.34584986133027823
+switch1,False,"right=AB, left=CD",task,98.84615384615384,0.6464479795126886
+switch1,False,"right=AB, left=CD",task,108.84615384615384,0.7382840564334847
+switch1,False,"right=AB, left=CD",task,118.84615384615384,0.7449416057836412
+switch1,False,"right=AB, left=CD",rest,170.0,0.305231268331206
+switch1,False,both = L+R average,scroll,20.0,0.7858093647322882
+switch1,False,both = L+R average,scroll,30.0,0.8341527161863383
+switch1,False,both = L+R average,task,78.84615384615384,0.3102273911511739
+switch1,False,both = L+R average,task,88.84615384615384,0.36285544948794696
+switch1,False,both = L+R average,task,98.84615384615384,0.554462915847114
+switch1,False,both = L+R average,task,108.84615384615384,0.6503008247245733
+switch1,False,both = L+R average,task,118.84615384615384,0.6523950053208352
+switch1,False,both = L+R average,rest,170.0,0.21202763999374338
+switch1,True,"left=AB, right=CD",scroll,20.0,0.5672889371936078
+switch1,True,"left=AB, right=CD",scroll,30.0,0.6829183373003072
+switch1,True,"left=AB, right=CD",task,78.84615384615384,0.16951601529678653
+switch1,True,"left=AB, right=CD",task,88.84615384615384,0.23273042206398506
+switch1,True,"left=AB, right=CD",task,98.84615384615384,0.5228547013425668
+switch1,True,"left=AB, right=CD",task,108.84615384615384,0.6796686230612317
+switch1,True,"left=AB, right=CD",task,118.84615384615384,0.7018214408335941
+switch1,True,"left=AB, right=CD",rest,170.0,0.2874191984752503
+switch1,True,"right=AB, left=CD",scroll,20.0,0.5471775758779478
+switch1,True,"right=AB, left=CD",scroll,30.0,0.6666069004215808
+switch1,True,"right=AB, left=CD",task,78.84615384615384,0.180950742094777
+switch1,True,"right=AB, left=CD",task,88.84615384615384,0.2751869080601988
+switch1,True,"right=AB, left=CD",task,98.84615384615384,0.6020301327970501
+switch1,True,"right=AB, left=CD",task,108.84615384615384,0.7372619781338187
+switch1,True,"right=AB, left=CD",task,118.84615384615384,0.742190140723574
+switch1,True,"right=AB, left=CD",rest,170.0,0.3303182524044551
+switch1,True,both = L+R average,scroll,20.0,0.5949814477142413
+switch1,True,both = L+R average,scroll,30.0,0.7087201864904584
+switch1,True,both = L+R average,task,78.84615384615384,0.15363821098527397
+switch1,True,both = L+R average,task,88.84615384615384,0.22613805466769335
+switch1,True,both = L+R average,task,98.84615384615384,0.5038261942944904
+switch1,True,both = L+R average,task,108.84615384615384,0.6939086024112097
+switch1,True,both = L+R average,task,118.84615384615384,0.7017417785172236
+switch1,True,both = L+R average,rest,170.0,0.30425368557835175
+switch2,False,"left=AB, right=CD",scroll,25.0,0.6640412065450877
+switch2,False,"left=AB, right=CD",task,73.84615384615384,0.6767290089299718
+switch2,False,"left=AB, right=CD",rest,123.84615384615384,0.3175453807117233
+switch2,False,"left=AB, right=CD",rest,133.84615384615384,0.29314759421607345
+switch2,False,"left=AB, right=CD",rest,143.84615384615384,0.28523760241499146
+switch2,False,"left=AB, right=CD",rest,153.84615384615384,0.27731045326937753
+switch2,False,"right=AB, left=CD",scroll,25.0,0.6199750895140228
+switch2,False,"right=AB, left=CD",task,73.84615384615384,0.6696117224369295
+switch2,False,"right=AB, left=CD",rest,123.84615384615384,0.2947356406458705
+switch2,False,"right=AB, left=CD",rest,133.84615384615384,0.2948945936616266
+switch2,False,"right=AB, left=CD",rest,143.84615384615384,0.31942030964039764
+switch2,False,"right=AB, left=CD",rest,153.84615384615384,0.31555611891713387
+switch2,False,both = L+R average,scroll,25.0,0.7033247919301969
+switch2,False,both = L+R average,task,73.84615384615384,0.7257978952665091
+switch2,False,both = L+R average,rest,123.84615384615384,0.34343576418093497
+switch2,False,both = L+R average,rest,133.84615384615384,0.3090375834879701
+switch2,False,both = L+R average,rest,143.84615384615384,0.30012102146668035
+switch2,False,both = L+R average,rest,153.84615384615384,0.2789677321972776
+switch2,True,"left=AB, right=CD",scroll,25.0,0.24269624767499035
+switch2,True,"left=AB, right=CD",task,73.84615384615384,0.6428687196859321
+switch2,True,"left=AB, right=CD",rest,123.84615384615384,0.3047120147050512
+switch2,True,"left=AB, right=CD",rest,133.84615384615384,0.3328286130693747
+switch2,True,"left=AB, right=CD",rest,143.84615384615384,0.3575700400500263
+switch2,True,"left=AB, right=CD",rest,153.84615384615384,0.40304597467916325
+switch2,True,"right=AB, left=CD",scroll,25.0,0.22773549487571915
+switch2,True,"right=AB, left=CD",task,73.84615384615384,0.6203519834420134
+switch2,True,"right=AB, left=CD",rest,123.84615384615384,0.2680017221401433
+switch2,True,"right=AB, left=CD",rest,133.84615384615384,0.3389357728266314
+switch2,True,"right=AB, left=CD",rest,143.84615384615384,0.4240714954937648
+switch2,True,"right=AB, left=CD",rest,153.84615384615384,0.46368722480630137
+switch2,True,both = L+R average,scroll,25.0,0.22567624310781562
+switch2,True,both = L+R average,task,73.84615384615384,0.6799839885160877
+switch2,True,both = L+R average,rest,123.84615384615384,0.2862763667634954
+switch2,True,both = L+R average,rest,133.84615384615384,0.3262845631603406
+switch2,True,both = L+R average,rest,143.84615384615384,0.3961238309984635
+switch2,True,both = L+R average,rest,153.84615384615384,0.4134889083423688

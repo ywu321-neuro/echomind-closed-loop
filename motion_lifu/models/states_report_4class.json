@@ -1,0 +1,390 @@
+{
+  "classes": [
+    "rest",
+    "small",
+    "big",
+    "headset"
+  ],
+  "features": "extended",
+  "chance_balanced_accuracy": 0.25,
+  "balanced_accuracy_per_person": {
+    "amy": 0.695,
+    "bruno": 0.605,
+    "dan": 0.585,
+    "eliza": 0.531,
+    "sophie": 0.739
+  },
+  "balanced_accuracy_mean": 0.631,
+  "recall_per_state": {
+    "rest": 0.986,
+    "small": 0.73,
+    "big": 0.465,
+    "headset": 0.171
+  },
+  "confusion (rows=true, cols=pred)": [
+    [
+      2117,
+      25,
+      0,
+      4
+    ],
+    [
+      35,
+      899,
+      82,
+      216
+    ],
+    [
+      14,
+      254,
+      251,
+      21
+    ],
+    [
+      0,
+      246,
+      15,
+      54
+    ]
+  ],
+  "events_right_state": "33/50",
+  "events_missing_burst": 6,
+  "per_event": [
+    {
+      "scan": "amy",
+      "event": "sneeze",
+      "expected": "small",
+      "predicted": "small"
+    },
+    {
+      "scan": "amy",
+      "event": "head_turn",
+      "expected": "small",
+      "predicted": "no burst labelled"
+    },
+    {
+      "scan": "amy",
+      "event": "nod",
+      "expected": "small",
+      "predicted": "small"
+    },
+    {
+      "scan": "amy",
+      "event": "seizure",
+      "expected": "big",
+      "predicted": "big"
+    },
+    {
+      "scan": "amy",
+      "event": "yawn",
+      "expected": "small",
+      "predicted": "small"
+    },
+    {
+      "scan": "amy",
+      "event": "body_adjust",
+      "expected": "big",
+      "predicted": "no burst labelled"
+    },
+    {
+      "scan": "amy",
+      "event": "headset_adjust",
+      "expected": "headset",
+      "predicted": "small"
+    },
+    {
+      "scan": "amy",
+      "event": "talking",
+      "expected": "small",
+      "predicted": "no burst labelled"
+    },
+    {
+      "scan": "bruno",
+      "event": "sneeze",
+      "expected": "small",
+      "predicted": "small"
+    },
+    {
+      "scan": "bruno",
+      "event": "head_turn",
+      "expected": "small",
+      "predicted": "small"
+    },
+    {
+      "scan": "bruno",
+      "event": "nod",
+      "expected": "small",
+      "predicted": "big"
+    },
+    {
+      "scan": "bruno",
+      "event": "seizure",
+      "expected": "big",
+      "predicted": "big"
+    },
+    {
+      "scan": "bruno",
+      "event": "yawn",
+      "expected": "small",
+      "predicted": "headset"
+    },
+    {
+      "scan": "bruno",
+      "event": "body_adjust",
+      "expected": "big",
+      "predicted": "headset"
+    },
+    {
+      "scan": "bruno",
+      "event": "headset_adjust",
+      "expected": "headset",
+      "predicted": "small"
+    },
+    {
+      "scan": "bruno",
+      "event": "talking",
+      "expected": "small",
+      "predicted": "small"
+    },
+    {
+      "scan": "dan1",
+      "event": "sneeze",
+      "expected": "small",
+      "predicted": "small"
+    },
+    {
+      "scan": "dan1",
+      "event": "head_turn",
+      "expected": "small",
+      "predicted": "small"
+    },
+    {
+      "scan": "dan1",
+      "event": "nod",
+      "expected": "small",
+      "predicted": "no burst labelled"
+    },
+    {
+      "scan": "dan1",
+      "event": "seizure",
+      "expected": "big",
+      "predicted": "big"
+    },
+    {
+      "scan": "dan1",
+      "event": "yawn",
+      "expected": "small",
+      "predicted": "small"
+    },
+    {
+      "scan": "dan1",
+      "event": "body_adjust",
+      "expected": "big",
+      "predicted": "small"
+    },
+    {
+      "scan": "dan1",
+      "event": "headset_adjust",
+      "expected": "headset",
+      "predicted": "small"
+    },
+    {
+      "scan": "dan1",
+      "event": "talking",
+      "expected": "small",
+      "predicted": "small"
+    },
+    {
+      "scan": "dan2",
+      "event": "sneeze",
+      "expected": "small",
+      "predicted": "small"
+    },
+    {
+      "scan": "dan2",
+      "event": "head_turn",
+      "expected": "small",
+      "predicted": "no burst labelled"
+    },
+    {
+      "scan": "dan2",
+      "event": "nod",
+      "expected": "small",
+      "predicted": "small"
+    },
+    {
+      "scan": "dan2",
+      "event": "seizure",
+      "expected": "big",
+      "predicted": "small"
+    },
+    {
+      "scan": "dan2",
+      "event": "yawn",
+      "expected": "small",
+      "predicted": "small"
+    },
+    {
+      "scan": "dan2",
+      "event": "body_adjust",
+      "expected": "big",
+      "predicted": "small"
+    },
+    {
+      "scan": "dan2",
+      "event": "headset_adjust",
+      "expected": "headset",
+      "predicted": "small"
+    },
+    {
+      "scan": "dan2",
+      "event": "talking",
+      "expected": "small",
+      "predicted": "small"
+    },
+    {
+      "scan": "dan3",
+      "event": "sneeze",
+      "expected": "small",
+      "predicted": "small"
+    },
+    {
+      "scan": "dan3",
+      "event": "head_turn",
+      "expected": "small",
+      "predicted": "small"
+    },
+    {
+      "scan": "dan3",
+      "event": "nod",
+      "expected": "small",
+      "predicted": "small"
+    },
+    {
+      "scan": "dan3",
+      "event": "seizure",
+      "expected": "big",
+      "predicted": "big"
+    },
+    {
+      "scan": "dan3",
+      "event": "yawn",
+      "expected": "small",
+      "predicted": "small"
+    },
+    {
+      "scan": "dan3",
+      "event": "body_adjust",
+      "expected": "big",
+      "predicted": "small"
+    },
+    {
+      "scan": "dan3",
+      "event": "headset_adjust",
+      "expected": "headset",
+      "predicted": "small"
+    },
+    {
+      "scan": "dan3",
+      "event": "talking",
+      "expected": "small",
+      "predicted": "small"
+    },
+    {
+      "scan": "eliza",
+      "event": "sneeze",
+      "expected": "small",
+      "predicted": "small"
+    },
+    {
+      "scan": "eliza",
+      "event": "head_turn",
+      "expected": "small",
+      "predicted": "small"
+    },
+    {
+      "scan": "eliza",
+      "event": "nod",
+      "expected": "small",
+      "predicted": "small"
+    },
+    {
+      "scan": "eliza",
+      "event": "seizure",
+      "expected": "big",
+      "predicted": "big"
+    },
+    {
+      "scan": "eliza",
+      "event": "yawn",
+      "expected": "small",
+      "predicted": "small"
+    },
+    {
+      "scan": "eliza",
+      "event": "body_adjust",
+      "expected": "big",
+      "predicted": "small"
+    },
+    {
+      "scan": "eliza",
+      "event": "headset_adjust",
+      "expected": "headset",
+      "predicted": "small"
+    },
+    {
+      "scan": "eliza",
+      "event": "talking",
+      "expected": "small",
+      "predicted": "headset"
+    },
+    {
+      "scan": "sophie",
+      "event": "sneeze",
+      "expected": "small",
+      "predicted": "small"
+    },
+    {
+      "scan": "sophie",
+      "event": "head_turn",
+      "expected": "small",
+      "predicted": "small"
+    },
+    {
+      "scan": "sophie",
+      "event": "nod",
+      "expected": "small",
+      "predicted": "small"
+    },
+    {
+      "scan": "sophie",
+      "event": "seizure",
+      "expected": "big",
+      "predicted": "big"
+    },
+    {
+      "scan": "sophie",
+      "event": "yawn",
+      "expected": "small",
+      "predicted": "headset"
+    },
+    {
+      "scan": "sophie",
+      "event": "body_adjust",
+      "expected": "big",
+      "predicted": "no burst labelled"
+    },
+    {
+      "scan": "sophie",
+      "event": "headset_adjust",
+      "expected": "headset",
+      "predicted": "headset"
+    },
+    {
+      "scan": "sophie",
+      "event": "talking",
+      "expected": "small",
+      "predicted": "headset"
+    }
+  ]
+}

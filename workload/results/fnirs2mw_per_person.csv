@@ -1,0 +1,817 @@
+signals,mode,task,person,acc
+openmotion,no calibration,0 vs 2-back,0,0.7916666666666667
+openmotion,no calibration,0 vs 2-back,1,0.9166666666666667
+openmotion,no calibration,0 vs 2-back,2,0.6875
+openmotion,no calibration,0 vs 2-back,3,0.8541666666666667
+openmotion,no calibration,0 vs 2-back,4,0.7083333333333333
+openmotion,no calibration,0 vs 2-back,5,0.6041666666666666
+openmotion,no calibration,0 vs 2-back,6,0.6458333333333334
+openmotion,no calibration,0 vs 2-back,7,0.3541666666666667
+openmotion,no calibration,0 vs 2-back,8,0.4375
+openmotion,no calibration,0 vs 2-back,9,0.375
+openmotion,no calibration,0 vs 2-back,10,0.5625
+openmotion,no calibration,0 vs 2-back,11,0.5833333333333333
+openmotion,no calibration,0 vs 2-back,12,0.6458333333333333
+openmotion,no calibration,0 vs 2-back,13,0.5208333333333334
+openmotion,no calibration,0 vs 2-back,14,0.9375
+openmotion,no calibration,0 vs 2-back,15,0.2916666666666667
+openmotion,no calibration,0 vs 2-back,16,0.5833333333333334
+openmotion,no calibration,0 vs 2-back,17,0.7291666666666667
+openmotion,no calibration,0 vs 2-back,18,0.8333333333333333
+openmotion,no calibration,0 vs 2-back,19,0.6875
+openmotion,no calibration,0 vs 2-back,20,0.7916666666666666
+openmotion,no calibration,0 vs 2-back,21,0.7083333333333333
+openmotion,no calibration,0 vs 2-back,22,0.6458333333333333
+openmotion,no calibration,0 vs 2-back,23,0.6666666666666666
+openmotion,no calibration,0 vs 2-back,24,0.875
+openmotion,no calibration,0 vs 2-back,25,0.8958333333333334
+openmotion,no calibration,0 vs 2-back,26,0.8125
+openmotion,no calibration,0 vs 2-back,27,0.8125
+openmotion,no calibration,0 vs 2-back,28,0.625
+openmotion,no calibration,0 vs 2-back,29,0.5
+openmotion,no calibration,0 vs 2-back,30,0.5625
+openmotion,no calibration,0 vs 2-back,31,0.875
+openmotion,no calibration,0 vs 2-back,32,0.375
+openmotion,no calibration,0 vs 2-back,33,0.5
+openmotion,no calibration,0 vs 2-back,34,0.9791666666666667
+openmotion,no calibration,0 vs 2-back,35,0.7083333333333334
+openmotion,no calibration,0 vs 2-back,36,0.7291666666666667
+openmotion,no calibration,0 vs 2-back,37,0.5208333333333334
+openmotion,no calibration,0 vs 2-back,38,0.7083333333333333
+openmotion,no calibration,0 vs 2-back,39,0.5208333333333334
+openmotion,no calibration,0 vs 2-back,40,0.3541666666666667
+openmotion,no calibration,0 vs 2-back,41,0.20833333333333334
+openmotion,no calibration,0 vs 2-back,42,0.8958333333333333
+openmotion,no calibration,0 vs 2-back,43,0.5208333333333333
+openmotion,no calibration,0 vs 2-back,44,0.5416666666666667
+openmotion,no calibration,0 vs 2-back,45,0.6041666666666666
+openmotion,no calibration,0 vs 2-back,46,0.6041666666666666
+openmotion,no calibration,0 vs 2-back,47,0.3541666666666667
+openmotion,no calibration,0 vs 2-back,48,0.5208333333333334
+openmotion,no calibration,0 vs 2-back,49,0.20833333333333334
+openmotion,no calibration,0 vs 2-back,50,0.6875
+openmotion,no calibration,0 vs 2-back,51,0.47916666666666663
+openmotion,no calibration,0 vs 2-back,52,0.7708333333333333
+openmotion,no calibration,0 vs 2-back,53,0.7916666666666666
+openmotion,no calibration,0 vs 2-back,54,0.47916666666666663
+openmotion,no calibration,0 vs 2-back,55,0.625
+openmotion,no calibration,0 vs 2-back,56,0.7291666666666666
+openmotion,no calibration,0 vs 2-back,57,0.5625
+openmotion,no calibration,0 vs 2-back,58,0.7916666666666667
+openmotion,no calibration,0 vs 2-back,59,0.6875
+openmotion,no calibration,0 vs 2-back,60,0.8541666666666667
+openmotion,no calibration,0 vs 2-back,61,0.75
+openmotion,no calibration,0 vs 2-back,62,0.6875
+openmotion,no calibration,0 vs 2-back,63,0.5625
+openmotion,no calibration,0 vs 2-back,64,0.5208333333333333
+openmotion,no calibration,0 vs 2-back,65,0.5625
+openmotion,no calibration,0 vs 2-back,66,0.875
+openmotion,no calibration,0 vs 2-back,67,0.7708333333333333
+openmotion,no calibration,"low (0,1) vs high (2,3)",0,0.8541666666666667
+openmotion,no calibration,"low (0,1) vs high (2,3)",1,0.7708333333333333
+openmotion,no calibration,"low (0,1) vs high (2,3)",2,0.6041666666666667
+openmotion,no calibration,"low (0,1) vs high (2,3)",3,0.6770833333333333
+openmotion,no calibration,"low (0,1) vs high (2,3)",4,0.5729166666666666
+openmotion,no calibration,"low (0,1) vs high (2,3)",5,0.59375
+openmotion,no calibration,"low (0,1) vs high (2,3)",6,0.6770833333333333
+openmotion,no calibration,"low (0,1) vs high (2,3)",7,0.5
+openmotion,no calibration,"low (0,1) vs high (2,3)",8,0.5729166666666667
+openmotion,no calibration,"low (0,1) vs high (2,3)",9,0.34375
+openmotion,no calibration,"low (0,1) vs high (2,3)",10,0.65625
+openmotion,no calibration,"low (0,1) vs high (2,3)",11,0.65625
+openmotion,no calibration,"low (0,1) vs high (2,3)",12,0.46875
+openmotion,no calibration,"low (0,1) vs high (2,3)",13,0.59375
+openmotion,no calibration,"low (0,1) vs high (2,3)",14,0.7916666666666667
+openmotion,no calibration,"low (0,1) vs high (2,3)",15,0.5416666666666667
+openmotion,no calibration,"low (0,1) vs high (2,3)",16,0.53125
+openmotion,no calibration,"low (0,1) vs high (2,3)",17,0.71875
+openmotion,no calibration,"low (0,1) vs high (2,3)",18,0.65625
+openmotion,no calibration,"low (0,1) vs high (2,3)",19,0.6875
+openmotion,no calibration,"low (0,1) vs high (2,3)",20,0.6666666666666667
+openmotion,no calibration,"low (0,1) vs high (2,3)",21,0.65625
+openmotion,no calibration,"low (0,1) vs high (2,3)",22,0.6145833333333333
+openmotion,no calibration,"low (0,1) vs high (2,3)",23,0.625
+openmotion,no calibration,"low (0,1) vs high (2,3)",24,0.7395833333333333
+openmotion,no calibration,"low (0,1) vs high (2,3)",25,0.8333333333333334
+openmotion,no calibration,"low (0,1) vs high (2,3)",26,0.71875
+openmotion,no calibration,"low (0,1) vs high (2,3)",27,0.6875
+openmotion,no calibration,"low (0,1) vs high (2,3)",28,0.625
+openmotion,no calibration,"low (0,1) vs high (2,3)",29,0.40625
+openmotion,no calibration,"low (0,1) vs high (2,3)",30,0.5104166666666666
+openmotion,no calibration,"low (0,1) vs high (2,3)",31,0.75
+openmotion,no calibration,"low (0,1) vs high (2,3)",32,0.4375
+openmotion,no calibration,"low (0,1) vs high (2,3)",33,0.5416666666666667
+openmotion,no calibration,"low (0,1) vs high (2,3)",34,0.7916666666666666
+openmotion,no calibration,"low (0,1) vs high (2,3)",35,0.5104166666666667
+openmotion,no calibration,"low (0,1) vs high (2,3)",36,0.6875
+openmotion,no calibration,"low (0,1) vs high (2,3)",37,0.39583333333333337
+openmotion,no calibration,"low (0,1) vs high (2,3)",38,0.6875
+openmotion,no calibration,"low (0,1) vs high (2,3)",39,0.5208333333333334
+openmotion,no calibration,"low (0,1) vs high (2,3)",40,0.46875
+openmotion,no calibration,"low (0,1) vs high (2,3)",41,0.40625
+openmotion,no calibration,"low (0,1) vs high (2,3)",42,0.8333333333333333
+openmotion,no calibration,"low (0,1) vs high (2,3)",43,0.6145833333333333
+openmotion,no calibration,"low (0,1) vs high (2,3)",44,0.625
+openmotion,no calibration,"low (0,1) vs high (2,3)",45,0.5833333333333333
+openmotion,no calibration,"low (0,1) vs high (2,3)",46,0.5625
+openmotion,no calibration,"low (0,1) vs high (2,3)",47,0.3854166666666667
+openmotion,no calibration,"low (0,1) vs high (2,3)",48,0.5208333333333333
+openmotion,no calibration,"low (0,1) vs high (2,3)",49,0.40625
+openmotion,no calibration,"low (0,1) vs high (2,3)",50,0.59375
+openmotion,no calibration,"low (0,1) vs high (2,3)",51,0.4479166666666667
+openmotion,no calibration,"low (0,1) vs high (2,3)",52,0.6875
+openmotion,no calibration,"low (0,1) vs high (2,3)",53,0.6458333333333334
+openmotion,no calibration,"low (0,1) vs high (2,3)",54,0.48958333333333337
+openmotion,no calibration,"low (0,1) vs high (2,3)",55,0.5729166666666666
+openmotion,no calibration,"low (0,1) vs high (2,3)",56,0.65625
+openmotion,no calibration,"low (0,1) vs high (2,3)",57,0.6041666666666666
+openmotion,no calibration,"low (0,1) vs high (2,3)",58,0.59375
+openmotion,no calibration,"low (0,1) vs high (2,3)",59,0.6666666666666667
+openmotion,no calibration,"low (0,1) vs high (2,3)",60,0.78125
+openmotion,no calibration,"low (0,1) vs high (2,3)",61,0.6979166666666666
+openmotion,no calibration,"low (0,1) vs high (2,3)",62,0.5729166666666667
+openmotion,no calibration,"low (0,1) vs high (2,3)",63,0.5520833333333334
+openmotion,no calibration,"low (0,1) vs high (2,3)",64,0.5625
+openmotion,no calibration,"low (0,1) vs high (2,3)",65,0.5104166666666666
+openmotion,no calibration,"low (0,1) vs high (2,3)",66,0.6875
+openmotion,no calibration,"low (0,1) vs high (2,3)",67,0.5833333333333334
+openmotion,no calibration,4 levels,0,0.42708333333333337
+openmotion,no calibration,4 levels,1,0.38541666666666663
+openmotion,no calibration,4 levels,2,0.3020833333333333
+openmotion,no calibration,4 levels,3,0.28125
+openmotion,no calibration,4 levels,4,0.3333333333333333
+openmotion,no calibration,4 levels,5,0.17708333333333334
+openmotion,no calibration,4 levels,6,0.2916666666666667
+openmotion,no calibration,4 levels,7,0.2708333333333333
+openmotion,no calibration,4 levels,8,0.2604166666666667
+openmotion,no calibration,4 levels,9,0.25
+openmotion,no calibration,4 levels,10,0.21875000000000003
+openmotion,no calibration,4 levels,11,0.3125
+openmotion,no calibration,4 levels,12,0.25
+openmotion,no calibration,4 levels,13,0.3229166666666667
+openmotion,no calibration,4 levels,14,0.5208333333333334
+openmotion,no calibration,4 levels,15,0.22916666666666669
+openmotion,no calibration,4 levels,16,0.28125000000000006
+openmotion,no calibration,4 levels,17,0.34375
+openmotion,no calibration,4 levels,18,0.38541666666666663
+openmotion,no calibration,4 levels,19,0.22916666666666669
+openmotion,no calibration,4 levels,20,0.3854166666666667
+openmotion,no calibration,4 levels,21,0.3333333333333333
+openmotion,no calibration,4 levels,22,0.3854166666666667
+openmotion,no calibration,4 levels,23,0.26041666666666663
+openmotion,no calibration,4 levels,24,0.3958333333333333
+openmotion,no calibration,4 levels,25,0.5
+openmotion,no calibration,4 levels,26,0.53125
+openmotion,no calibration,4 levels,27,0.3541666666666667
+openmotion,no calibration,4 levels,28,0.3229166666666667
+openmotion,no calibration,4 levels,29,0.1875
+openmotion,no calibration,4 levels,30,0.3645833333333333
+openmotion,no calibration,4 levels,31,0.3958333333333333
+openmotion,no calibration,4 levels,32,0.3020833333333333
+openmotion,no calibration,4 levels,33,0.20833333333333334
+openmotion,no calibration,4 levels,34,0.36458333333333337
+openmotion,no calibration,4 levels,35,0.3229166666666667
+openmotion,no calibration,4 levels,36,0.3958333333333333
+openmotion,no calibration,4 levels,37,0.1875
+openmotion,no calibration,4 levels,38,0.4479166666666667
+openmotion,no calibration,4 levels,39,0.28125
+openmotion,no calibration,4 levels,40,0.23958333333333331
+openmotion,no calibration,4 levels,41,0.21874999999999997
+openmotion,no calibration,4 levels,42,0.3645833333333333
+openmotion,no calibration,4 levels,43,0.34375
+openmotion,no calibration,4 levels,44,0.28125
+openmotion,no calibration,4 levels,45,0.29166666666666663
+openmotion,no calibration,4 levels,46,0.4166666666666667
+openmotion,no calibration,4 levels,47,0.15625
+openmotion,no calibration,4 levels,48,0.23958333333333334
+openmotion,no calibration,4 levels,49,0.14583333333333334
+openmotion,no calibration,4 levels,50,0.46875
+openmotion,no calibration,4 levels,51,0.3125
+openmotion,no calibration,4 levels,52,0.3125
+openmotion,no calibration,4 levels,53,0.4895833333333333
+openmotion,no calibration,4 levels,54,0.3229166666666667
+openmotion,no calibration,4 levels,55,0.4375
+openmotion,no calibration,4 levels,56,0.3020833333333333
+openmotion,no calibration,4 levels,57,0.33333333333333337
+openmotion,no calibration,4 levels,58,0.3229166666666667
+openmotion,no calibration,4 levels,59,0.4270833333333333
+openmotion,no calibration,4 levels,60,0.47916666666666663
+openmotion,no calibration,4 levels,61,0.3854166666666667
+openmotion,no calibration,4 levels,62,0.2916666666666667
+openmotion,no calibration,4 levels,63,0.25
+openmotion,no calibration,4 levels,64,0.28125
+openmotion,no calibration,4 levels,65,0.23958333333333331
+openmotion,no calibration,4 levels,66,0.40625
+openmotion,no calibration,4 levels,67,0.3229166666666667
+openmotion,with 5-min calibration,0 vs 2-back,0,0.8888888888888888
+openmotion,with 5-min calibration,0 vs 2-back,1,0.9722222222222222
+openmotion,with 5-min calibration,0 vs 2-back,2,0.7777777777777777
+openmotion,with 5-min calibration,0 vs 2-back,3,0.7222222222222222
+openmotion,with 5-min calibration,0 vs 2-back,4,0.7222222222222223
+openmotion,with 5-min calibration,0 vs 2-back,5,0.6388888888888888
+openmotion,with 5-min calibration,0 vs 2-back,6,0.6388888888888888
+openmotion,with 5-min calibration,0 vs 2-back,7,0.4722222222222222
+openmotion,with 5-min calibration,0 vs 2-back,8,0.5555555555555556
+openmotion,with 5-min calibration,0 vs 2-back,9,0.38888888888888884
+openmotion,with 5-min calibration,0 vs 2-back,10,0.6111111111111112
+openmotion,with 5-min calibration,0 vs 2-back,11,0.4444444444444444
+openmotion,with 5-min calibration,0 vs 2-back,12,0.5277777777777778
+openmotion,with 5-min calibration,0 vs 2-back,13,0.3888888888888889
+openmotion,with 5-min calibration,0 vs 2-back,14,0.9722222222222222
+openmotion,with 5-min calibration,0 vs 2-back,15,0.38888888888888884
+openmotion,with 5-min calibration,0 vs 2-back,16,0.7777777777777778
+openmotion,with 5-min calibration,0 vs 2-back,17,0.6388888888888888
+openmotion,with 5-min calibration,0 vs 2-back,18,0.9444444444444444
+openmotion,with 5-min calibration,0 vs 2-back,19,0.7222222222222222
+openmotion,with 5-min calibration,0 vs 2-back,20,0.6666666666666666
+openmotion,with 5-min calibration,0 vs 2-back,21,0.8055555555555556
+openmotion,with 5-min calibration,0 vs 2-back,22,0.6944444444444444
+openmotion,with 5-min calibration,0 vs 2-back,23,0.5277777777777778
+openmotion,with 5-min calibration,0 vs 2-back,24,0.8055555555555556
+openmotion,with 5-min calibration,0 vs 2-back,25,0.8611111111111112
+openmotion,with 5-min calibration,0 vs 2-back,26,0.9166666666666667
+openmotion,with 5-min calibration,0 vs 2-back,27,0.8055555555555556
+openmotion,with 5-min calibration,0 vs 2-back,28,0.6111111111111112
+openmotion,with 5-min calibration,0 vs 2-back,29,0.5833333333333333
+openmotion,with 5-min calibration,0 vs 2-back,30,0.6388888888888888
+openmotion,with 5-min calibration,0 vs 2-back,31,0.8888888888888888
+openmotion,with 5-min calibration,0 vs 2-back,32,0.5
+openmotion,with 5-min calibration,0 vs 2-back,33,0.6388888888888888
+openmotion,with 5-min calibration,0 vs 2-back,34,0.9722222222222222
+openmotion,with 5-min calibration,0 vs 2-back,35,0.8611111111111112
+openmotion,with 5-min calibration,0 vs 2-back,36,0.6388888888888888
+openmotion,with 5-min calibration,0 vs 2-back,37,0.5833333333333333
+openmotion,with 5-min calibration,0 vs 2-back,38,0.8333333333333333
+openmotion,with 5-min calibration,0 vs 2-back,39,0.41666666666666663
+openmotion,with 5-min calibration,0 vs 2-back,40,0.2222222222222222
+openmotion,with 5-min calibration,0 vs 2-back,41,0.1111111111111111
+openmotion,with 5-min calibration,0 vs 2-back,42,0.9722222222222222
+openmotion,with 5-min calibration,0 vs 2-back,43,0.6388888888888888
+openmotion,with 5-min calibration,0 vs 2-back,44,0.5277777777777778
+openmotion,with 5-min calibration,0 vs 2-back,45,0.6944444444444444
+openmotion,with 5-min calibration,0 vs 2-back,46,0.5555555555555556
+openmotion,with 5-min calibration,0 vs 2-back,47,0.3055555555555556
+openmotion,with 5-min calibration,0 vs 2-back,48,0.3888888888888889
+openmotion,with 5-min calibration,0 vs 2-back,49,0.1388888888888889
+openmotion,with 5-min calibration,0 vs 2-back,50,0.75
+openmotion,with 5-min calibration,0 vs 2-back,51,0.4722222222222222
+openmotion,with 5-min calibration,0 vs 2-back,52,0.8333333333333333
+openmotion,with 5-min calibration,0 vs 2-back,53,0.7777777777777777
+openmotion,with 5-min calibration,0 vs 2-back,54,0.2777777777777778
+openmotion,with 5-min calibration,0 vs 2-back,55,0.5277777777777778
+openmotion,with 5-min calibration,0 vs 2-back,56,0.6666666666666667
+openmotion,with 5-min calibration,0 vs 2-back,57,0.5833333333333333
+openmotion,with 5-min calibration,0 vs 2-back,58,0.7777777777777778
+openmotion,with 5-min calibration,0 vs 2-back,59,0.6944444444444444
+openmotion,with 5-min calibration,0 vs 2-back,60,0.9444444444444444
+openmotion,with 5-min calibration,0 vs 2-back,61,0.8333333333333333
+openmotion,with 5-min calibration,0 vs 2-back,62,0.6944444444444444
+openmotion,with 5-min calibration,0 vs 2-back,63,0.5277777777777778
+openmotion,with 5-min calibration,0 vs 2-back,64,0.5555555555555556
+openmotion,with 5-min calibration,0 vs 2-back,65,0.5833333333333333
+openmotion,with 5-min calibration,0 vs 2-back,66,0.8888888888888888
+openmotion,with 5-min calibration,0 vs 2-back,67,0.8333333333333333
+openmotion,with 5-min calibration,"low (0,1) vs high (2,3)",0,0.8611111111111112
+openmotion,with 5-min calibration,"low (0,1) vs high (2,3)",1,0.8611111111111112
+openmotion,with 5-min calibration,"low (0,1) vs high (2,3)",2,0.6666666666666666
+openmotion,with 5-min calibration,"low (0,1) vs high (2,3)",3,0.5833333333333333
+openmotion,with 5-min calibration,"low (0,1) vs high (2,3)",4,0.5694444444444444
+openmotion,with 5-min calibration,"low (0,1) vs high (2,3)",5,0.5694444444444444
+openmotion,with 5-min calibration,"low (0,1) vs high (2,3)",6,0.6388888888888888
+openmotion,with 5-min calibration,"low (0,1) vs high (2,3)",7,0.5277777777777778
+openmotion,with 5-min calibration,"low (0,1) vs high (2,3)",8,0.5555555555555556
+openmotion,with 5-min calibration,"low (0,1) vs high (2,3)",9,0.38888888888888884
+openmotion,with 5-min calibration,"low (0,1) vs high (2,3)",10,0.7222222222222222
+openmotion,with 5-min calibration,"low (0,1) vs high (2,3)",11,0.5416666666666666
+openmotion,with 5-min calibration,"low (0,1) vs high (2,3)",12,0.4166666666666667
+openmotion,with 5-min calibration,"low (0,1) vs high (2,3)",13,0.5416666666666667
+openmotion,with 5-min calibration,"low (0,1) vs high (2,3)",14,0.8194444444444444
+openmotion,with 5-min calibration,"low (0,1) vs high (2,3)",15,0.5277777777777778
+openmotion,with 5-min calibration,"low (0,1) vs high (2,3)",16,0.6805555555555556
+openmotion,with 5-min calibration,"low (0,1) vs high (2,3)",17,0.7361111111111112
+openmotion,with 5-min calibration,"low (0,1) vs high (2,3)",18,0.6666666666666667
+openmotion,with 5-min calibration,"low (0,1) vs high (2,3)",19,0.7361111111111112
+openmotion,with 5-min calibration,"low (0,1) vs high (2,3)",20,0.7222222222222222
+openmotion,with 5-min calibration,"low (0,1) vs high (2,3)",21,0.75
+openmotion,with 5-min calibration,"low (0,1) vs high (2,3)",22,0.625
+openmotion,with 5-min calibration,"low (0,1) vs high (2,3)",23,0.5972222222222222
+openmotion,with 5-min calibration,"low (0,1) vs high (2,3)",24,0.75
+openmotion,with 5-min calibration,"low (0,1) vs high (2,3)",25,0.8611111111111112
+openmotion,with 5-min calibration,"low (0,1) vs high (2,3)",26,0.8055555555555556
+openmotion,with 5-min calibration,"low (0,1) vs high (2,3)",27,0.7083333333333333
+openmotion,with 5-min calibration,"low (0,1) vs high (2,3)",28,0.5555555555555556
+openmotion,with 5-min calibration,"low (0,1) vs high (2,3)",29,0.3611111111111111
+openmotion,with 5-min calibration,"low (0,1) vs high (2,3)",30,0.6388888888888888
+openmotion,with 5-min calibration,"low (0,1) vs high (2,3)",31,0.75
+openmotion,with 5-min calibration,"low (0,1) vs high (2,3)",32,0.5
+openmotion,with 5-min calibration,"low (0,1) vs high (2,3)",33,0.5833333333333334
+openmotion,with 5-min calibration,"low (0,1) vs high (2,3)",34,0.7777777777777778
+openmotion,with 5-min calibration,"low (0,1) vs high (2,3)",35,0.625
+openmotion,with 5-min calibration,"low (0,1) vs high (2,3)",36,0.6388888888888888
+openmotion,with 5-min calibration,"low (0,1) vs high (2,3)",37,0.3611111111111111
+openmotion,with 5-min calibration,"low (0,1) vs high (2,3)",38,0.7361111111111112
+openmotion,with 5-min calibration,"low (0,1) vs high (2,3)",39,0.4861111111111111
+openmotion,with 5-min calibration,"low (0,1) vs high (2,3)",40,0.4305555555555556
+openmotion,with 5-min calibration,"low (0,1) vs high (2,3)",41,0.3472222222222222
+openmotion,with 5-min calibration,"low (0,1) vs high (2,3)",42,0.8333333333333334
+openmotion,with 5-min calibration,"low (0,1) vs high (2,3)",43,0.6944444444444444
+openmotion,with 5-min calibration,"low (0,1) vs high (2,3)",44,0.625
+openmotion,with 5-min calibration,"low (0,1) vs high (2,3)",45,0.7083333333333334
+openmotion,with 5-min calibration,"low (0,1) vs high (2,3)",46,0.5972222222222222
+openmotion,with 5-min calibration,"low (0,1) vs high (2,3)",47,0.25
+openmotion,with 5-min calibration,"low (0,1) vs high (2,3)",48,0.4444444444444444
+openmotion,with 5-min calibration,"low (0,1) vs high (2,3)",49,0.3611111111111111
+openmotion,with 5-min calibration,"low (0,1) vs high (2,3)",50,0.5416666666666666
+openmotion,with 5-min calibration,"low (0,1) vs high (2,3)",51,0.4166666666666667
+openmotion,with 5-min calibration,"low (0,1) vs high (2,3)",52,0.7916666666666666
+openmotion,with 5-min calibration,"low (0,1) vs high (2,3)",53,0.5972222222222223
+openmotion,with 5-min calibration,"low (0,1) vs high (2,3)",54,0.3055555555555556
+openmotion,with 5-min calibration,"low (0,1) vs high (2,3)",55,0.5555555555555556
+openmotion,with 5-min calibration,"low (0,1) vs high (2,3)",56,0.625
+openmotion,with 5-min calibration,"low (0,1) vs high (2,3)",57,0.6805555555555556
+openmotion,with 5-min calibration,"low (0,1) vs high (2,3)",58,0.5972222222222222
+openmotion,with 5-min calibration,"low (0,1) vs high (2,3)",59,0.75
+openmotion,with 5-min calibration,"low (0,1) vs high (2,3)",60,0.8611111111111112
+openmotion,with 5-min calibration,"low (0,1) vs high (2,3)",61,0.7777777777777778
+openmotion,with 5-min calibration,"low (0,1) vs high (2,3)",62,0.5972222222222223
+openmotion,with 5-min calibration,"low (0,1) vs high (2,3)",63,0.5416666666666667
+openmotion,with 5-min calibration,"low (0,1) vs high (2,3)",64,0.4861111111111111
+openmotion,with 5-min calibration,"low (0,1) vs high (2,3)",65,0.5277777777777778
+openmotion,with 5-min calibration,"low (0,1) vs high (2,3)",66,0.7638888888888888
+openmotion,with 5-min calibration,"low (0,1) vs high (2,3)",67,0.5833333333333333
+openmotion,with 5-min calibration,4 levels,0,0.5
+openmotion,with 5-min calibration,4 levels,1,0.4166666666666667
+openmotion,with 5-min calibration,4 levels,2,0.29166666666666663
+openmotion,with 5-min calibration,4 levels,3,0.19444444444444445
+openmotion,with 5-min calibration,4 levels,4,0.3611111111111111
+openmotion,with 5-min calibration,4 levels,5,0.25
+openmotion,with 5-min calibration,4 levels,6,0.3055555555555556
+openmotion,with 5-min calibration,4 levels,7,0.3611111111111111
+openmotion,with 5-min calibration,4 levels,8,0.25
+openmotion,with 5-min calibration,4 levels,9,0.2638888888888889
+openmotion,with 5-min calibration,4 levels,10,0.2638888888888889
+openmotion,with 5-min calibration,4 levels,11,0.2777777777777778
+openmotion,with 5-min calibration,4 levels,12,0.2222222222222222
+openmotion,with 5-min calibration,4 levels,13,0.2638888888888889
+openmotion,with 5-min calibration,4 levels,14,0.5972222222222222
+openmotion,with 5-min calibration,4 levels,15,0.26388888888888884
+openmotion,with 5-min calibration,4 levels,16,0.3194444444444445
+openmotion,with 5-min calibration,4 levels,17,0.3194444444444444
+openmotion,with 5-min calibration,4 levels,18,0.3194444444444445
+openmotion,with 5-min calibration,4 levels,19,0.2777777777777778
+openmotion,with 5-min calibration,4 levels,20,0.4166666666666667
+openmotion,with 5-min calibration,4 levels,21,0.3472222222222222
+openmotion,with 5-min calibration,4 levels,22,0.4166666666666667
+openmotion,with 5-min calibration,4 levels,23,0.2222222222222222
+openmotion,with 5-min calibration,4 levels,24,0.4027777777777778
+openmotion,with 5-min calibration,4 levels,25,0.4444444444444444
+openmotion,with 5-min calibration,4 levels,26,0.5972222222222222
+openmotion,with 5-min calibration,4 levels,27,0.375
+openmotion,with 5-min calibration,4 levels,28,0.2777777777777778
+openmotion,with 5-min calibration,4 levels,29,0.16666666666666669
+openmotion,with 5-min calibration,4 levels,30,0.3888888888888889
+openmotion,with 5-min calibration,4 levels,31,0.4722222222222222
+openmotion,with 5-min calibration,4 levels,32,0.2777777777777778
+openmotion,with 5-min calibration,4 levels,33,0.2777777777777778
+openmotion,with 5-min calibration,4 levels,34,0.41666666666666663
+openmotion,with 5-min calibration,4 levels,35,0.4166666666666667
+openmotion,with 5-min calibration,4 levels,36,0.3472222222222222
+openmotion,with 5-min calibration,4 levels,37,0.20833333333333334
+openmotion,with 5-min calibration,4 levels,38,0.5416666666666666
+openmotion,with 5-min calibration,4 levels,39,0.2777777777777778
+openmotion,with 5-min calibration,4 levels,40,0.2638888888888889
+openmotion,with 5-min calibration,4 levels,41,0.125
+openmotion,with 5-min calibration,4 levels,42,0.4305555555555556
+openmotion,with 5-min calibration,4 levels,43,0.3194444444444444
+openmotion,with 5-min calibration,4 levels,44,0.18055555555555558
+openmotion,with 5-min calibration,4 levels,45,0.375
+openmotion,with 5-min calibration,4 levels,46,0.4027777777777778
+openmotion,with 5-min calibration,4 levels,47,0.16666666666666669
+openmotion,with 5-min calibration,4 levels,48,0.20833333333333331
+openmotion,with 5-min calibration,4 levels,49,0.125
+openmotion,with 5-min calibration,4 levels,50,0.5416666666666666
+openmotion,with 5-min calibration,4 levels,51,0.3055555555555556
+openmotion,with 5-min calibration,4 levels,52,0.29166666666666663
+openmotion,with 5-min calibration,4 levels,53,0.4166666666666667
+openmotion,with 5-min calibration,4 levels,54,0.20833333333333331
+openmotion,with 5-min calibration,4 levels,55,0.375
+openmotion,with 5-min calibration,4 levels,56,0.26388888888888884
+openmotion,with 5-min calibration,4 levels,57,0.3333333333333333
+openmotion,with 5-min calibration,4 levels,58,0.3055555555555556
+openmotion,with 5-min calibration,4 levels,59,0.4444444444444445
+openmotion,with 5-min calibration,4 levels,60,0.5555555555555556
+openmotion,with 5-min calibration,4 levels,61,0.4583333333333333
+openmotion,with 5-min calibration,4 levels,62,0.3194444444444445
+openmotion,with 5-min calibration,4 levels,63,0.25
+openmotion,with 5-min calibration,4 levels,64,0.19444444444444445
+openmotion,with 5-min calibration,4 levels,65,0.16666666666666666
+openmotion,with 5-min calibration,4 levels,66,0.36111111111111105
+openmotion,with 5-min calibration,4 levels,67,0.3194444444444444
+full,no calibration,0 vs 2-back,0,0.8125
+full,no calibration,0 vs 2-back,1,0.9166666666666666
+full,no calibration,0 vs 2-back,2,0.5208333333333334
+full,no calibration,0 vs 2-back,3,0.5208333333333334
+full,no calibration,0 vs 2-back,4,0.7083333333333333
+full,no calibration,0 vs 2-back,5,0.7083333333333333
+full,no calibration,0 vs 2-back,6,0.7916666666666667
+full,no calibration,0 vs 2-back,7,0.47916666666666663
+full,no calibration,0 vs 2-back,8,0.6041666666666667
+full,no calibration,0 vs 2-back,9,0.6666666666666667
+full,no calibration,0 vs 2-back,10,0.75
+full,no calibration,0 vs 2-back,11,0.6041666666666667
+full,no calibration,0 vs 2-back,12,0.6458333333333333
+full,no calibration,0 vs 2-back,13,0.4583333333333333
+full,no calibration,0 vs 2-back,14,0.7916666666666666
+full,no calibration,0 vs 2-back,15,0.39583333333333337
+full,no calibration,0 vs 2-back,16,0.5833333333333334
+full,no calibration,0 vs 2-back,17,0.7291666666666666
+full,no calibration,0 vs 2-back,18,0.625
+full,no calibration,0 vs 2-back,19,0.6666666666666666
+full,no calibration,0 vs 2-back,20,0.8125
+full,no calibration,0 vs 2-back,21,0.7083333333333333
+full,no calibration,0 vs 2-back,22,0.5625
+full,no calibration,0 vs 2-back,23,0.7708333333333333
+full,no calibration,0 vs 2-back,24,0.6458333333333333
+full,no calibration,0 vs 2-back,25,0.5833333333333334
+full,no calibration,0 vs 2-back,26,0.6875
+full,no calibration,0 vs 2-back,27,0.47916666666666663
+full,no calibration,0 vs 2-back,28,0.8333333333333333
+full,no calibration,0 vs 2-back,29,0.4375
+full,no calibration,0 vs 2-back,30,0.6041666666666667
+full,no calibration,0 vs 2-back,31,0.6041666666666667
+full,no calibration,0 vs 2-back,32,0.3958333333333333
+full,no calibration,0 vs 2-back,33,0.5625
+full,no calibration,0 vs 2-back,34,0.8541666666666667
+full,no calibration,0 vs 2-back,35,0.875
+full,no calibration,0 vs 2-back,36,0.6875
+full,no calibration,0 vs 2-back,37,0.47916666666666663
+full,no calibration,0 vs 2-back,38,0.7708333333333333
+full,no calibration,0 vs 2-back,39,0.47916666666666663
+full,no calibration,0 vs 2-back,40,0.7291666666666666
+full,no calibration,0 vs 2-back,41,0.375
+full,no calibration,0 vs 2-back,42,0.7083333333333334
+full,no calibration,0 vs 2-back,43,0.5
+full,no calibration,0 vs 2-back,44,0.4375
+full,no calibration,0 vs 2-back,45,0.6458333333333334
+full,no calibration,0 vs 2-back,46,0.5208333333333334
+full,no calibration,0 vs 2-back,47,0.29166666666666663
+full,no calibration,0 vs 2-back,48,0.6041666666666667
+full,no calibration,0 vs 2-back,49,0.7291666666666666
+full,no calibration,0 vs 2-back,50,0.7708333333333334
+full,no calibration,0 vs 2-back,51,0.5625
+full,no calibration,0 vs 2-back,52,0.9375
+full,no calibration,0 vs 2-back,53,0.7708333333333333
+full,no calibration,0 vs 2-back,54,0.5625
+full,no calibration,0 vs 2-back,55,0.5833333333333333
+full,no calibration,0 vs 2-back,56,0.875
+full,no calibration,0 vs 2-back,57,0.625
+full,no calibration,0 vs 2-back,58,0.6666666666666667
+full,no calibration,0 vs 2-back,59,0.75
+full,no calibration,0 vs 2-back,60,0.9375
+full,no calibration,0 vs 2-back,61,0.7083333333333333
+full,no calibration,0 vs 2-back,62,0.5208333333333334
+full,no calibration,0 vs 2-back,63,0.5416666666666666
+full,no calibration,0 vs 2-back,64,0.625
+full,no calibration,0 vs 2-back,65,0.5833333333333334
+full,no calibration,0 vs 2-back,66,0.7708333333333333
+full,no calibration,0 vs 2-back,67,0.6666666666666666
+full,no calibration,"low (0,1) vs high (2,3)",0,0.6875
+full,no calibration,"low (0,1) vs high (2,3)",1,0.8125
+full,no calibration,"low (0,1) vs high (2,3)",2,0.5833333333333333
+full,no calibration,"low (0,1) vs high (2,3)",3,0.47916666666666663
+full,no calibration,"low (0,1) vs high (2,3)",4,0.625
+full,no calibration,"low (0,1) vs high (2,3)",5,0.65625
+full,no calibration,"low (0,1) vs high (2,3)",6,0.7083333333333333
+full,no calibration,"low (0,1) vs high (2,3)",7,0.5208333333333334
+full,no calibration,"low (0,1) vs high (2,3)",8,0.6875
+full,no calibration,"low (0,1) vs high (2,3)",9,0.6041666666666666
+full,no calibration,"low (0,1) vs high (2,3)",10,0.7083333333333334
+full,no calibration,"low (0,1) vs high (2,3)",11,0.6145833333333334
+full,no calibration,"low (0,1) vs high (2,3)",12,0.5729166666666667
+full,no calibration,"low (0,1) vs high (2,3)",13,0.4479166666666667
+full,no calibration,"low (0,1) vs high (2,3)",14,0.7708333333333333
+full,no calibration,"low (0,1) vs high (2,3)",15,0.5208333333333334
+full,no calibration,"low (0,1) vs high (2,3)",16,0.5625
+full,no calibration,"low (0,1) vs high (2,3)",17,0.6666666666666667
+full,no calibration,"low (0,1) vs high (2,3)",18,0.5729166666666666
+full,no calibration,"low (0,1) vs high (2,3)",19,0.8125
+full,no calibration,"low (0,1) vs high (2,3)",20,0.6875
+full,no calibration,"low (0,1) vs high (2,3)",21,0.7395833333333333
+full,no calibration,"low (0,1) vs high (2,3)",22,0.5520833333333333
+full,no calibration,"low (0,1) vs high (2,3)",23,0.6458333333333333
+full,no calibration,"low (0,1) vs high (2,3)",24,0.6354166666666667
+full,no calibration,"low (0,1) vs high (2,3)",25,0.625
+full,no calibration,"low (0,1) vs high (2,3)",26,0.65625
+full,no calibration,"low (0,1) vs high (2,3)",27,0.41666666666666663
+full,no calibration,"low (0,1) vs high (2,3)",28,0.7395833333333333
+full,no calibration,"low (0,1) vs high (2,3)",29,0.46875
+full,no calibration,"low (0,1) vs high (2,3)",30,0.65625
+full,no calibration,"low (0,1) vs high (2,3)",31,0.6770833333333333
+full,no calibration,"low (0,1) vs high (2,3)",32,0.59375
+full,no calibration,"low (0,1) vs high (2,3)",33,0.53125
+full,no calibration,"low (0,1) vs high (2,3)",34,0.8020833333333334
+full,no calibration,"low (0,1) vs high (2,3)",35,0.6875
+full,no calibration,"low (0,1) vs high (2,3)",36,0.6354166666666666
+full,no calibration,"low (0,1) vs high (2,3)",37,0.5625
+full,no calibration,"low (0,1) vs high (2,3)",38,0.7708333333333333
+full,no calibration,"low (0,1) vs high (2,3)",39,0.5
+full,no calibration,"low (0,1) vs high (2,3)",40,0.6145833333333334
+full,no calibration,"low (0,1) vs high (2,3)",41,0.42708333333333337
+full,no calibration,"low (0,1) vs high (2,3)",42,0.7604166666666666
+full,no calibration,"low (0,1) vs high (2,3)",43,0.6145833333333333
+full,no calibration,"low (0,1) vs high (2,3)",44,0.5833333333333334
+full,no calibration,"low (0,1) vs high (2,3)",45,0.6354166666666666
+full,no calibration,"low (0,1) vs high (2,3)",46,0.6145833333333334
+full,no calibration,"low (0,1) vs high (2,3)",47,0.45833333333333337
+full,no calibration,"low (0,1) vs high (2,3)",48,0.5833333333333333
+full,no calibration,"low (0,1) vs high (2,3)",49,0.625
+full,no calibration,"low (0,1) vs high (2,3)",50,0.59375
+full,no calibration,"low (0,1) vs high (2,3)",51,0.5104166666666666
+full,no calibration,"low (0,1) vs high (2,3)",52,0.7604166666666666
+full,no calibration,"low (0,1) vs high (2,3)",53,0.5520833333333334
+full,no calibration,"low (0,1) vs high (2,3)",54,0.65625
+full,no calibration,"low (0,1) vs high (2,3)",55,0.625
+full,no calibration,"low (0,1) vs high (2,3)",56,0.7395833333333334
+full,no calibration,"low (0,1) vs high (2,3)",57,0.6041666666666666
+full,no calibration,"low (0,1) vs high (2,3)",58,0.5729166666666667
+full,no calibration,"low (0,1) vs high (2,3)",59,0.65625
+full,no calibration,"low (0,1) vs high (2,3)",60,0.8333333333333333
+full,no calibration,"low (0,1) vs high (2,3)",61,0.6666666666666666
+full,no calibration,"low (0,1) vs high (2,3)",62,0.5833333333333334
+full,no calibration,"low (0,1) vs high (2,3)",63,0.5416666666666666
+full,no calibration,"low (0,1) vs high (2,3)",64,0.65625
+full,no calibration,"low (0,1) vs high (2,3)",65,0.5208333333333333
+full,no calibration,"low (0,1) vs high (2,3)",66,0.7291666666666667
+full,no calibration,"low (0,1) vs high (2,3)",67,0.6145833333333334
+full,no calibration,4 levels,0,0.34375
+full,no calibration,4 levels,1,0.4895833333333333
+full,no calibration,4 levels,2,0.3854166666666667
+full,no calibration,4 levels,3,0.3645833333333333
+full,no calibration,4 levels,4,0.39583333333333337
+full,no calibration,4 levels,5,0.3125
+full,no calibration,4 levels,6,0.35416666666666663
+full,no calibration,4 levels,7,0.26041666666666663
+full,no calibration,4 levels,8,0.40624999999999994
+full,no calibration,4 levels,9,0.46875
+full,no calibration,4 levels,10,0.3333333333333333
+full,no calibration,4 levels,11,0.3645833333333333
+full,no calibration,4 levels,12,0.32291666666666663
+full,no calibration,4 levels,13,0.2916666666666667
+full,no calibration,4 levels,14,0.4270833333333333
+full,no calibration,4 levels,15,0.25
+full,no calibration,4 levels,16,0.34375
+full,no calibration,4 levels,17,0.44791666666666663
+full,no calibration,4 levels,18,0.41666666666666663
+full,no calibration,4 levels,19,0.43749999999999994
+full,no calibration,4 levels,20,0.40624999999999994
+full,no calibration,4 levels,21,0.34375
+full,no calibration,4 levels,22,0.40625
+full,no calibration,4 levels,23,0.37500000000000006
+full,no calibration,4 levels,24,0.26041666666666663
+full,no calibration,4 levels,25,0.33333333333333337
+full,no calibration,4 levels,26,0.375
+full,no calibration,4 levels,27,0.16666666666666666
+full,no calibration,4 levels,28,0.45833333333333337
+full,no calibration,4 levels,29,0.30208333333333337
+full,no calibration,4 levels,30,0.3645833333333333
+full,no calibration,4 levels,31,0.46875
+full,no calibration,4 levels,32,0.44791666666666663
+full,no calibration,4 levels,33,0.25
+full,no calibration,4 levels,34,0.46875
+full,no calibration,4 levels,35,0.47916666666666663
+full,no calibration,4 levels,36,0.3541666666666667
+full,no calibration,4 levels,37,0.32291666666666663
+full,no calibration,4 levels,38,0.5104166666666666
+full,no calibration,4 levels,39,0.3541666666666667
+full,no calibration,4 levels,40,0.375
+full,no calibration,4 levels,41,0.125
+full,no calibration,4 levels,42,0.34375
+full,no calibration,4 levels,43,0.16666666666666666
+full,no calibration,4 levels,44,0.3645833333333333
+full,no calibration,4 levels,45,0.3645833333333333
+full,no calibration,4 levels,46,0.3645833333333333
+full,no calibration,4 levels,47,0.19791666666666669
+full,no calibration,4 levels,48,0.25
+full,no calibration,4 levels,49,0.3541666666666667
+full,no calibration,4 levels,50,0.5
+full,no calibration,4 levels,51,0.3541666666666667
+full,no calibration,4 levels,52,0.46874999999999994
+full,no calibration,4 levels,53,0.3645833333333333
+full,no calibration,4 levels,54,0.3958333333333333
+full,no calibration,4 levels,55,0.4583333333333333
+full,no calibration,4 levels,56,0.2916666666666667
+full,no calibration,4 levels,57,0.40625
+full,no calibration,4 levels,58,0.33333333333333337
+full,no calibration,4 levels,59,0.42708333333333337
+full,no calibration,4 levels,60,0.45833333333333326
+full,no calibration,4 levels,61,0.3645833333333333
+full,no calibration,4 levels,62,0.3958333333333333
+full,no calibration,4 levels,63,0.32291666666666663
+full,no calibration,4 levels,64,0.4583333333333333
+full,no calibration,4 levels,65,0.2708333333333333
+full,no calibration,4 levels,66,0.3958333333333333
+full,no calibration,4 levels,67,0.3333333333333333
+full,with 5-min calibration,0 vs 2-back,0,0.9166666666666666
+full,with 5-min calibration,0 vs 2-back,1,0.8888888888888888
+full,with 5-min calibration,0 vs 2-back,2,0.6388888888888888
+full,with 5-min calibration,0 vs 2-back,3,0.5277777777777778
+full,with 5-min calibration,0 vs 2-back,4,0.6666666666666667
+full,with 5-min calibration,0 vs 2-back,5,0.7222222222222222
+full,with 5-min calibration,0 vs 2-back,6,0.75
+full,with 5-min calibration,0 vs 2-back,7,0.4722222222222222
+full,with 5-min calibration,0 vs 2-back,8,0.6111111111111112
+full,with 5-min calibration,0 vs 2-back,9,0.6388888888888888
+full,with 5-min calibration,0 vs 2-back,10,0.7222222222222222
+full,with 5-min calibration,0 vs 2-back,11,0.5833333333333333
+full,with 5-min calibration,0 vs 2-back,12,0.5555555555555556
+full,with 5-min calibration,0 vs 2-back,13,0.5
+full,with 5-min calibration,0 vs 2-back,14,0.8611111111111112
+full,with 5-min calibration,0 vs 2-back,15,0.4166666666666667
+full,with 5-min calibration,0 vs 2-back,16,0.6944444444444444
+full,with 5-min calibration,0 vs 2-back,17,0.6111111111111112
+full,with 5-min calibration,0 vs 2-back,18,0.5
+full,with 5-min calibration,0 vs 2-back,19,0.7222222222222222
+full,with 5-min calibration,0 vs 2-back,20,0.75
+full,with 5-min calibration,0 vs 2-back,21,0.75
+full,with 5-min calibration,0 vs 2-back,22,0.5555555555555556
+full,with 5-min calibration,0 vs 2-back,23,0.6666666666666667
+full,with 5-min calibration,0 vs 2-back,24,0.6944444444444444
+full,with 5-min calibration,0 vs 2-back,25,0.4444444444444444
+full,with 5-min calibration,0 vs 2-back,26,0.7222222222222223
+full,with 5-min calibration,0 vs 2-back,27,0.5833333333333334
+full,with 5-min calibration,0 vs 2-back,28,0.7777777777777778
+full,with 5-min calibration,0 vs 2-back,29,0.6388888888888888
+full,with 5-min calibration,0 vs 2-back,30,0.6944444444444444
+full,with 5-min calibration,0 vs 2-back,31,0.6666666666666667
+full,with 5-min calibration,0 vs 2-back,32,0.5
+full,with 5-min calibration,0 vs 2-back,33,0.5833333333333334
+full,with 5-min calibration,0 vs 2-back,34,0.9166666666666667
+full,with 5-min calibration,0 vs 2-back,35,0.8611111111111112
+full,with 5-min calibration,0 vs 2-back,36,0.6944444444444444
+full,with 5-min calibration,0 vs 2-back,37,0.4444444444444444
+full,with 5-min calibration,0 vs 2-back,38,0.8055555555555556
+full,with 5-min calibration,0 vs 2-back,39,0.5
+full,with 5-min calibration,0 vs 2-back,40,0.6388888888888888
+full,with 5-min calibration,0 vs 2-back,41,0.1388888888888889
+full,with 5-min calibration,0 vs 2-back,42,0.8333333333333333
+full,with 5-min calibration,0 vs 2-back,43,0.6111111111111112
+full,with 5-min calibration,0 vs 2-back,44,0.4722222222222222
+full,with 5-min calibration,0 vs 2-back,45,0.7777777777777778
+full,with 5-min calibration,0 vs 2-back,46,0.4444444444444444
+full,with 5-min calibration,0 vs 2-back,47,0.25
+full,with 5-min calibration,0 vs 2-back,48,0.5833333333333333
+full,with 5-min calibration,0 vs 2-back,49,0.6388888888888888
+full,with 5-min calibration,0 vs 2-back,50,0.75
+full,with 5-min calibration,0 vs 2-back,51,0.5277777777777778
+full,with 5-min calibration,0 vs 2-back,52,0.9722222222222222
+full,with 5-min calibration,0 vs 2-back,53,0.7777777777777777
+full,with 5-min calibration,0 vs 2-back,54,0.41666666666666663
+full,with 5-min calibration,0 vs 2-back,55,0.5277777777777778
+full,with 5-min calibration,0 vs 2-back,56,0.8611111111111112
+full,with 5-min calibration,0 vs 2-back,57,0.6666666666666666
+full,with 5-min calibration,0 vs 2-back,58,0.6944444444444444
+full,with 5-min calibration,0 vs 2-back,59,0.8055555555555556
+full,with 5-min calibration,0 vs 2-back,60,0.9444444444444444
+full,with 5-min calibration,0 vs 2-back,61,0.7777777777777777
+full,with 5-min calibration,0 vs 2-back,62,0.6111111111111112
+full,with 5-min calibration,0 vs 2-back,63,0.6388888888888888
+full,with 5-min calibration,0 vs 2-back,64,0.6388888888888888
+full,with 5-min calibration,0 vs 2-back,65,0.5833333333333333
+full,with 5-min calibration,0 vs 2-back,66,0.8333333333333333
+full,with 5-min calibration,0 vs 2-back,67,0.75
+full,with 5-min calibration,"low (0,1) vs high (2,3)",0,0.7916666666666666
+full,with 5-min calibration,"low (0,1) vs high (2,3)",1,0.7916666666666667
+full,with 5-min calibration,"low (0,1) vs high (2,3)",2,0.5555555555555556
+full,with 5-min calibration,"low (0,1) vs high (2,3)",3,0.5277777777777778
+full,with 5-min calibration,"low (0,1) vs high (2,3)",4,0.625
+full,with 5-min calibration,"low (0,1) vs high (2,3)",5,0.6111111111111112
+full,with 5-min calibration,"low (0,1) vs high (2,3)",6,0.6944444444444444
+full,with 5-min calibration,"low (0,1) vs high (2,3)",7,0.5555555555555556
+full,with 5-min calibration,"low (0,1) vs high (2,3)",8,0.7361111111111112
+full,with 5-min calibration,"low (0,1) vs high (2,3)",9,0.5694444444444444
+full,with 5-min calibration,"low (0,1) vs high (2,3)",10,0.6805555555555556
+full,with 5-min calibration,"low (0,1) vs high (2,3)",11,0.5833333333333334
+full,with 5-min calibration,"low (0,1) vs high (2,3)",12,0.4722222222222222
+full,with 5-min calibration,"low (0,1) vs high (2,3)",13,0.5
+full,with 5-min calibration,"low (0,1) vs high (2,3)",14,0.7777777777777778
+full,with 5-min calibration,"low (0,1) vs high (2,3)",15,0.5555555555555556
+full,with 5-min calibration,"low (0,1) vs high (2,3)",16,0.6388888888888888
+full,with 5-min calibration,"low (0,1) vs high (2,3)",17,0.625
+full,with 5-min calibration,"low (0,1) vs high (2,3)",18,0.5555555555555556
+full,with 5-min calibration,"low (0,1) vs high (2,3)",19,0.8333333333333333
+full,with 5-min calibration,"low (0,1) vs high (2,3)",20,0.6388888888888888
+full,with 5-min calibration,"low (0,1) vs high (2,3)",21,0.7222222222222223
+full,with 5-min calibration,"low (0,1) vs high (2,3)",22,0.5972222222222222
+full,with 5-min calibration,"low (0,1) vs high (2,3)",23,0.5416666666666667
+full,with 5-min calibration,"low (0,1) vs high (2,3)",24,0.6805555555555556
+full,with 5-min calibration,"low (0,1) vs high (2,3)",25,0.5555555555555556
+full,with 5-min calibration,"low (0,1) vs high (2,3)",26,0.6111111111111112
+full,with 5-min calibration,"low (0,1) vs high (2,3)",27,0.4305555555555556
+full,with 5-min calibration,"low (0,1) vs high (2,3)",28,0.7222222222222222
+full,with 5-min calibration,"low (0,1) vs high (2,3)",29,0.5138888888888888
+full,with 5-min calibration,"low (0,1) vs high (2,3)",30,0.7222222222222222
+full,with 5-min calibration,"low (0,1) vs high (2,3)",31,0.6527777777777778
+full,with 5-min calibration,"low (0,1) vs high (2,3)",32,0.7361111111111112
+full,with 5-min calibration,"low (0,1) vs high (2,3)",33,0.5972222222222222
+full,with 5-min calibration,"low (0,1) vs high (2,3)",34,0.8333333333333334
+full,with 5-min calibration,"low (0,1) vs high (2,3)",35,0.7222222222222222
+full,with 5-min calibration,"low (0,1) vs high (2,3)",36,0.5833333333333334
+full,with 5-min calibration,"low (0,1) vs high (2,3)",37,0.5833333333333334
+full,with 5-min calibration,"low (0,1) vs high (2,3)",38,0.8055555555555556
+full,with 5-min calibration,"low (0,1) vs high (2,3)",39,0.5138888888888888
+full,with 5-min calibration,"low (0,1) vs high (2,3)",40,0.6388888888888888
+full,with 5-min calibration,"low (0,1) vs high (2,3)",41,0.3472222222222222
+full,with 5-min calibration,"low (0,1) vs high (2,3)",42,0.7916666666666667
+full,with 5-min calibration,"low (0,1) vs high (2,3)",43,0.6805555555555556
+full,with 5-min calibration,"low (0,1) vs high (2,3)",44,0.5416666666666666
+full,with 5-min calibration,"low (0,1) vs high (2,3)",45,0.6805555555555556
+full,with 5-min calibration,"low (0,1) vs high (2,3)",46,0.6111111111111112
+full,with 5-min calibration,"low (0,1) vs high (2,3)",47,0.41666666666666663
+full,with 5-min calibration,"low (0,1) vs high (2,3)",48,0.5416666666666667
+full,with 5-min calibration,"low (0,1) vs high (2,3)",49,0.6527777777777778
+full,with 5-min calibration,"low (0,1) vs high (2,3)",50,0.6388888888888888
+full,with 5-min calibration,"low (0,1) vs high (2,3)",51,0.4027777777777778
+full,with 5-min calibration,"low (0,1) vs high (2,3)",52,0.7777777777777778
+full,with 5-min calibration,"low (0,1) vs high (2,3)",53,0.5555555555555556
+full,with 5-min calibration,"low (0,1) vs high (2,3)",54,0.5277777777777778
+full,with 5-min calibration,"low (0,1) vs high (2,3)",55,0.5972222222222223
+full,with 5-min calibration,"low (0,1) vs high (2,3)",56,0.6944444444444444
+full,with 5-min calibration,"low (0,1) vs high (2,3)",57,0.6805555555555556
+full,with 5-min calibration,"low (0,1) vs high (2,3)",58,0.6111111111111112
+full,with 5-min calibration,"low (0,1) vs high (2,3)",59,0.7222222222222222
+full,with 5-min calibration,"low (0,1) vs high (2,3)",60,0.8888888888888888
+full,with 5-min calibration,"low (0,1) vs high (2,3)",61,0.6805555555555556
+full,with 5-min calibration,"low (0,1) vs high (2,3)",62,0.5972222222222222
+full,with 5-min calibration,"low (0,1) vs high (2,3)",63,0.5277777777777778
+full,with 5-min calibration,"low (0,1) vs high (2,3)",64,0.6111111111111112
+full,with 5-min calibration,"low (0,1) vs high (2,3)",65,0.45833333333333337
+full,with 5-min calibration,"low (0,1) vs high (2,3)",66,0.7222222222222222
+full,with 5-min calibration,"low (0,1) vs high (2,3)",67,0.625
+full,with 5-min calibration,4 levels,0,0.4305555555555556
+full,with 5-min calibration,4 levels,1,0.3888888888888889
+full,with 5-min calibration,4 levels,2,0.2916666666666667
+full,with 5-min calibration,4 levels,3,0.29166666666666663
+full,with 5-min calibration,4 levels,4,0.5277777777777777
+full,with 5-min calibration,4 levels,5,0.3611111111111111
+full,with 5-min calibration,4 levels,6,0.4166666666666667
+full,with 5-min calibration,4 levels,7,0.33333333333333337
+full,with 5-min calibration,4 levels,8,0.45833333333333337
+full,with 5-min calibration,4 levels,9,0.4444444444444444
+full,with 5-min calibration,4 levels,10,0.3055555555555556
+full,with 5-min calibration,4 levels,11,0.29166666666666663
+full,with 5-min calibration,4 levels,12,0.2638888888888889
+full,with 5-min calibration,4 levels,13,0.3194444444444444
+full,with 5-min calibration,4 levels,14,0.4722222222222222
+full,with 5-min calibration,4 levels,15,0.2638888888888889
+full,with 5-min calibration,4 levels,16,0.4166666666666667
+full,with 5-min calibration,4 levels,17,0.375
+full,with 5-min calibration,4 levels,18,0.375
+full,with 5-min calibration,4 levels,19,0.41666666666666663
+full,with 5-min calibration,4 levels,20,0.29166666666666663
+full,with 5-min calibration,4 levels,21,0.3888888888888889
+full,with 5-min calibration,4 levels,22,0.45833333333333337
+full,with 5-min calibration,4 levels,23,0.33333333333333326
+full,with 5-min calibration,4 levels,24,0.25
+full,with 5-min calibration,4 levels,25,0.19444444444444445
+full,with 5-min calibration,4 levels,26,0.4027777777777778
+full,with 5-min calibration,4 levels,27,0.20833333333333331
+full,with 5-min calibration,4 levels,28,0.5277777777777778
+full,with 5-min calibration,4 levels,29,0.3333333333333333
+full,with 5-min calibration,4 levels,30,0.41666666666666663
+full,with 5-min calibration,4 levels,31,0.375
+full,with 5-min calibration,4 levels,32,0.4305555555555556
+full,with 5-min calibration,4 levels,33,0.3611111111111111
+full,with 5-min calibration,4 levels,34,0.4583333333333333
+full,with 5-min calibration,4 levels,35,0.4166666666666667
+full,with 5-min calibration,4 levels,36,0.2777777777777778
+full,with 5-min calibration,4 levels,37,0.3333333333333333
+full,with 5-min calibration,4 levels,38,0.5972222222222222
+full,with 5-min calibration,4 levels,39,0.4722222222222222
+full,with 5-min calibration,4 levels,40,0.3055555555555555
+full,with 5-min calibration,4 levels,41,0.08333333333333334
+full,with 5-min calibration,4 levels,42,0.3611111111111111
+full,with 5-min calibration,4 levels,43,0.25
+full,with 5-min calibration,4 levels,44,0.41666666666666663
+full,with 5-min calibration,4 levels,45,0.38888888888888884
+full,with 5-min calibration,4 levels,46,0.3888888888888889
+full,with 5-min calibration,4 levels,47,0.18055555555555552
+full,with 5-min calibration,4 levels,48,0.19444444444444445
+full,with 5-min calibration,4 levels,49,0.3333333333333333
+full,with 5-min calibration,4 levels,50,0.5138888888888888
+full,with 5-min calibration,4 levels,51,0.29166666666666663
+full,with 5-min calibration,4 levels,52,0.375
+full,with 5-min calibration,4 levels,53,0.4027777777777778
+full,with 5-min calibration,4 levels,54,0.29166666666666663
+full,with 5-min calibration,4 levels,55,0.3472222222222222
+full,with 5-min calibration,4 levels,56,0.22222222222222224
+full,with 5-min calibration,4 levels,57,0.4166666666666667
+full,with 5-min calibration,4 levels,58,0.375
+full,with 5-min calibration,4 levels,59,0.4166666666666667
+full,with 5-min calibration,4 levels,60,0.5555555555555556
+full,with 5-min calibration,4 levels,61,0.375
+full,with 5-min calibration,4 levels,62,0.4166666666666667
+full,with 5-min calibration,4 levels,63,0.38888888888888884
+full,with 5-min calibration,4 levels,64,0.4166666666666667
+full,with 5-min calibration,4 levels,65,0.19444444444444442
+full,with 5-min calibration,4 levels,66,0.375
+full,with 5-min calibration,4 levels,67,0.3055555555555556

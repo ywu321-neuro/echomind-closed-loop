@@ -1,0 +1,7 @@
+measure,comparison,median_pct,up,n,p
+Average Blood Flow Velocity,load: 2-back vs the 0-back just before it,2.9972484653346356,13,14,0.000244140625
+Average Blood Flow Velocity,load: 1-back vs the 0-back just before it,0.9255614597650978,8,14,0.6697998046875
+Average Blood Flow Velocity,drift: second 0-back vs first (same task),-2.0210084385506804,2,14,0.0006103515625
+Average Pulsatility index,load: 2-back vs the 0-back just before it,3.074128884703355,12,13,0.004638671875
+Average Pulsatility index,load: 1-back vs the 0-back just before it,1.3597459966869014,8,13,0.339599609375
+Average Pulsatility index,drift: second 0-back vs first (same task),-2.0234291799787014,0,13,0.000244140625

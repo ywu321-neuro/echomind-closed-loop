@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tufts N-back Replica</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --fg: #111111;
+    --muted: #666666;
+    --line: #cccccc;
+    --target: #3f8f2f;
+    --wrong: #c0392b;
+    --accent: #1f5fbf;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--fg);
+    font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+  body.running { cursor: none; }
+  .screen { display: none; position: fixed; inset: 0; padding: 32px 16px;
+    align-items: center; justify-content: center; flex-direction: column; text-align: center; }
+  .screen.active { display: flex; }
+  .panel { max-width: 760px; width: 100%; text-align: left; line-height: 1.5; }
+  h1 { font-size: 28px; margin: 0 0 12px; }
+  h2 { font-size: 22px; margin: 0 0 12px; }
+  p { margin: 0 0 12px; }
+  .muted { color: var(--muted); font-size: 14px; }
+  label { display: block; margin: 10px 0 4px; font-weight: 600; }
+  input[type=text], input[type=number] { font-size: 16px; padding: 8px; width: 100%;
+    border: 1px solid var(--line); border-radius: 6px; }
+  .check { font-weight: 400; display: flex; gap: 8px; align-items: center; }
+  button { font-size: 16px; padding: 10px 20px; border-radius: 6px; border: 1px solid var(--accent);
+    background: var(--accent); color: #fff; cursor: pointer; margin: 6px 6px 0 0; }
+  button.secondary { background: #fff; color: var(--accent); }
+  #stim { font-size: 30vh; font-weight: 400; font-family: "Times New Roman", Georgia, serif;
+    line-height: 1; min-height: 1em; }
+  #stimBox.fb-ok { outline: 8px solid var(--target); }
+  #stimBox.fb-bad { outline: 8px solid var(--wrong); }
+  #stimBox { padding: 4vh 8vh; border-radius: 12px; }
+  .fix { font-size: 12vh; }
+  .big { font-size: 48px; font-weight: 700; margin-bottom: 16px; }
+  .rule { font-size: 24px; margin-bottom: 24px; max-width: 900px; }
+  .demo { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin: 8px 0 24px; }
+  .demo div { width: 64px; border: 2px solid #555; border-radius: 6px; padding: 6px 0;
+    font-family: Georgia, serif; font-size: 36px; }
+  .demo div small { display: block; font-family: sans-serif; font-size: 11px; font-weight: 700;
+    color: var(--muted); margin-top: 2px; }
+  .demo div.t { color: var(--target); }
+  .demo div.t small { color: var(--target); }
+  .keys { font-size: 20px; color: var(--muted); }
+  .tlx-item { margin: 14px 0; }
+  .tlx-item input { width: 100%; }
+  .tlx-anchors { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); }
+  table { border-collapse: collapse; margin: 12px 0; font-size: 14px; }
+  th, td { border: 1px solid var(--line); padding: 4px 10px; text-align: right; }
+  th:first-child, td:first-child { text-align: left; }
+  #tap { font-size: 20vh; font-weight: 800; color: var(--wrong); }
+  select { font-size: 16px; padding: 8px; width: 100%; border: 1px solid var(--line); border-radius: 6px; }
+  #cue { position: fixed; top: 6vh; left: 0; right: 0; text-align: center; font-size: 5vh; font-weight: 800;
+    color: var(--accent); }
+</style>
+</head>
+<body>
+
+<!-- Setup (operator) -->
+<div class="screen active" id="s-setup">
+  <div class="panel">
+    <h1>Tufts fNIRS2MW n-back replica</h1>
+    <p class="muted">Replicates Huang et al., NeurIPS 2021: 16 blocks × 40 trials, digit shown 0.5 s then hidden 1.5 s,
+      ← = target, → = not a target, fixed Latin-square order 0 1 2 3 | 1 2 3 0 | 2 3 0 1 | 3 0 1 2.
+      Run it on the same computer as the Open-Motion app so the timestamps share one clock.</p>
+    <label for="pid">Participant ID</label>
+    <input type="text" id="pid" placeholder="e.g. S01">
+    <label for="sess">Session</label>
+    <input type="text" id="sess" value="1">
+    <label for="seed">Digit-sequence seed (keep the same for everyone so all participants see identical sequences)</label>
+    <input type="number" id="seed" value="2021">
+    <label for="protocol">Protocol</label>
+    <select id="protocol">
+      <option value="full">Full Tufts replica: 16 blocks, 0/1/2/3-back (~50 min)</option>
+      <option value="short">Short: 8 blocks, 0-back vs 2-back, movement prompts in 4 blocks (~17 min)</option>
+    </select>
+    <p class="muted" id="protocolNote"></p>
+    <label class="check"><input type="checkbox" id="optPractice" checked> Practice round first (12 trials per level, with feedback; not part of the data blocks)</label>
+    <label class="check"><input type="checkbox" id="optSync" checked> Sync taps (operator taps the sensor 3× on cue, for aligning the scan to sub-second precision)</label>
+    <label class="check"><input type="checkbox" id="optTlx" checked> NASA-TLX after every block (as Tufts did)</label>
+    <p style="margin-top:16px">
+      <button id="btnStart">Start (fullscreen)</button>
+      <button class="secondary" id="btnRecover">Download data from last unfinished run</button>
+    </p>
+    <p class="muted">Esc during the task ends the run and goes to the data download screen.</p>
+  </div>
+</div>
+
+<!-- Generic message screen -->
+<div class="screen" id="s-msg">
+  <div class="panel" id="msgBody"></div>
+</div>
+
+<!-- Instruction for one block -->
+<div class="screen" id="s-instr">
+  <div class="big" id="instrTitle"></div>
+  <div class="rule" id="instrRule"></div>
+  <div class="demo" id="instrDemo"></div>
+  <div class="keys">← left arrow = TARGET &nbsp;&nbsp;|&nbsp;&nbsp; → right arrow = not a target</div>
+  <div class="muted" id="instrFoot" style="margin-top:16px"></div>
+</div>
+
+<!-- Fixation / beep / rest -->
+<div class="screen" id="s-fix"><div class="fix" id="fixText">+</div><div class="muted" id="fixSub"></div></div>
+
+<!-- Stimulus -->
+<div class="screen" id="s-stim"><div id="cue" hidden></div><div id="stimBox"><div id="stim"></div></div></div>
+
+<!-- Sync tap -->
+<div class="screen" id="s-tap"><div id="tap"></div><div class="muted" id="tapSub"></div></div>
+
+<!-- NASA-TLX -->
+<div class="screen" id="s-tlx">
+  <div class="panel">
+    <h2>How was that last task?</h2>
+    <p class="muted">Move each slider, then press Continue.</p>
+    <div id="tlxItems"></div>
+    <button id="btnTlx">Continue</button>
+  </div>
+</div>
+
+<!-- End -->
+<div class="screen" id="s-end">
+  <div class="panel">
+    <h1 id="endTitle">Done. Thank you!</h1>
+    <p class="muted">Files are also saved automatically to this browser and can be re-downloaded from the setup screen.</p>
+    <div id="endTable"></div>
+    <button id="dlEvents">Download events CSV</button>
+    <button id="dlAcc">Download task accuracy CSV</button>
+    <button id="dlTlx">Download NASA-TLX CSV</button>
+  </div>
+</div>
+
+<script>
+// ---------------- Protocol (Huang et al. 2021, Sec. 4.2 + App. C.3, Fig. C.2) ----------------
+const CONFIG = {
+  order: [0, 1, 2, 3, 1, 2, 3, 0, 2, 3, 0, 1, 3, 0, 1, 2], // flattened 4x4 Latin square, same for every subject
+  trialsPerBlock: 40,
+  stimMs: 500,          // digit visible
+  isiMs: 1500,          // digit hidden (trial = 2 s, block = 80 s)
+  targetsPerBlock: 12,  // n >= 1. Not reported by Tufts; ~30% is a standard n-back target rate
+  instructionSec: { 0: 5, 1: 10, 2: 15, 3: 15 },  // Fig. C.2
+  beepSec: 3,                                       // Fig. C.2
+  restSec: { 0: 20, 1: 20, 2: 30, 3: 40 },          // Fig. C.2 (main text says 10-30 s)
+  practiceTrials: 12,
+  syncTaps: 3,
+  syncTapIntervalSec: 4,
+  keys: { match: 'ArrowLeft', nomatch: 'ArrowRight' },
+};
+
+// Block order, levels and movement prompts per protocol. "short" is for Open-Motion: only the
+// 0-back vs 2-back contrast, in a balanced order (0 2 2 0 | 2 0 0 2), and in 4 of the 8 blocks
+// (two of each level, two in each half) the participant is prompted twice to move their head,
+// so the motion gate's effect on workload decoding can be measured against known movements.
+const PROTOCOLS = {
+  full: { order: CONFIG.order, levels: [0, 1, 2, 3], restSec: CONFIG.restSec, cueBlocks: [] },
+  short: { order: [0, 2, 2, 0, 2, 0, 0, 2], levels: [0, 2], restSec: { 0: 20, 2: 20 }, cueBlocks: [2, 4, 5, 7] },
+};
+const CUE = {
+  perBlock: 2,
+  trialRanges: [[5, 15], [22, 32]],  // 0-based trial index of each prompt is drawn from these
+  showMs: 4000,
+  text: { nod: 'MOVE: nod your head 3 times, then keep going',
+          turn: 'MOVE: turn your head left and right once, then keep going' },
+};
+let P = PROTOCOLS.full;
+
+// Seeded so every participant gets the prompts at the same trials. Returns Map(trialIndex -> kind).
+function cueSchedule(block) {
+  if (!P.cueBlocks.includes(block)) return new Map();
+  const rand = mulberry32(S.seed * 1000 + 500 + block);
+  const kinds = P.cueBlocks.indexOf(block) % 2 ? ['turn', 'nod'] : ['nod', 'turn'];
+  return new Map(CUE.trialRanges.slice(0, CUE.perBlock).map(([lo, hi], i) =>
+    [lo + Math.floor(rand() * (hi - lo + 1)), kinds[i]]));
+}
+
+const TLX = [
+  ['mental', 'Mental demand', 'How mentally demanding was the task?', 'Very low', 'Very high'],
+  ['physical', 'Physical demand', 'How physically demanding was the task?', 'Very low', 'Very high'],
+  ['temporal', 'Temporal demand', 'How hurried or rushed was the pace of the task?', 'Very low', 'Very high'],
+  ['performance', 'Performance', 'How successful were you in doing what you were asked?', 'Perfect', 'Failure'],
+  ['effort', 'Effort', 'How hard did you have to work to reach your level of performance?', 'Very low', 'Very high'],
+  ['frustration', 'Frustration', 'How insecure, discouraged, irritated, stressed, or annoyed were you?', 'Very low', 'Very high'],
+];
+
+// ---------------- Clock + logging ----------------
+const now = () => performance.now();
+const toEpoch = (t) => performance.timeOrigin + t;
+const frame = () => new Promise(requestAnimationFrame);
+async function waitUntil(t) {
+  while (now() < t) { if (S.aborted) throw new Error('aborted'); await frame(); }
+  return now();
+}
+
+const S = {
+  pid: '', sess: '', seed: 0, t0: 0,
+  events: [], acc: [], tlx: [],
+  aborted: false, keyHandler: null,
+};
+const EVENT_COLS = ['participant', 'session', 'epoch_ms', 'iso_utc', 't_session_s', 'phase', 'event',
+  'block', 'n', 'trial', 'digit', 'is_target', 'response', 'correct', 'rt_ms', 'detail'];
+
+function log(t, phase, event, extra = {}) {
+  const e = toEpoch(t);
+  S.events.push({
+    participant: S.pid, session: S.sess, epoch_ms: e.toFixed(1), iso_utc: new Date(e).toISOString(),
+    t_session_s: ((t - S.t0) / 1000).toFixed(3), phase, event, ...extra,
+  });
+}
+function backup() {
+  try {
+    localStorage.setItem('tufts_nback_last', JSON.stringify(
+      { pid: S.pid, sess: S.sess, events: S.events, acc: S.acc, tlx: S.tlx }));
+  } catch (_) { /* storage unavailable: downloads at the end still work */ }
+}
+
+function toCsv(rows, cols) {
+  const esc = (v) => { v = v === undefined || v === null ? '' : String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+  return cols.join(',') + '\n' + rows.map((r) => cols.map((c) => esc(r[c])).join(',')).join('\n') + '\n';
+}
+function download(name, text) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text], { type: 'text/csv' }));
+  a.download = name; document.body.appendChild(a); a.click(); a.remove();
+}
+
+// ---------------- Digit sequences (seeded so every participant sees the same digits) ----------------
+function mulberry32(a) {
+  return function () { a |= 0; a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+}
+function makeSequence(n, len, nTargets, rand) {
+  const randDigit = () => Math.floor(rand() * 10);
+  if (n === 0) return Array.from({ length: len }, () => ({ digit: randDigit(), isTarget: true }));
+  const eligible = Array.from({ length: len - n }, (_, i) => i + n);
+  for (let i = eligible.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [eligible[i], eligible[j]] = [eligible[j], eligible[i]]; }
+  const targets = new Set(eligible.slice(0, Math.min(nTargets, eligible.length)));
+  const seq = [];
+  for (let i = 0; i < len; i++) {
+    if (targets.has(i)) { seq.push({ digit: seq[i - n].digit, isTarget: true }); continue; }
+    let d = randDigit();
+    while (i >= n && d === seq[i - n].digit) d = randDigit();
+    seq.push({ digit: d, isTarget: false });
+  }
+  return seq;
+}
+
+// ---------------- Screens ----------------
+function show(id) { document.querySelectorAll('.screen').forEach((s) => s.classList.toggle('active', s.id === id)); }
+function message(html) { document.getElementById('msgBody').innerHTML = html; show('s-msg'); }
+function waitKey(keys) {
+  return new Promise((resolve) => {
+    const h = (e) => {
+      if (keys.includes(e.code) || e.key === 'Escape') { window.removeEventListener('keydown', h); resolve(now()); }
+    };
+    window.addEventListener('keydown', h);
+  });
+}
+
+let audioCtx = null;
+function beep() {
+  if (!audioCtx) return;
+  const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+  o.frequency.value = 880; g.gain.value = 0.2;
+  o.connect(g).connect(audioCtx.destination);
+  o.start(); o.stop(audioCtx.currentTime + 0.3);
+}
+
+const RULES = {
+  0: 'Every digit is a target. Press ← for every digit you see.',
+  1: 'A digit is a target if it is the same as the digit 1 step before it.',
+  2: 'A digit is a target if it is the same as the digit 2 steps before it.',
+  3: 'A digit is a target if it is the same as the digit 3 steps before it.',
+};
+const DEMOS = { 0: [9, 4, 1, 5, 5, 4, 1, 5], 1: [3, 7, 7, 2, 6, 6, 6, 1], 2: [2, 1, 8, 8, 8, 1, 2, 1], 3: [4, 9, 6, 4, 3, 6, 4, 2] };
+function renderInstruction(n, foot) {
+  document.getElementById('instrTitle').textContent = `${n}-back`;
+  document.getElementById('instrRule').textContent = RULES[n];
+  const d = DEMOS[n];
+  document.getElementById('instrDemo').innerHTML = d.map((x, i) => {
+    const t = n === 0 || (i >= n && d[i - n] === x);
+    return `<div class="${t ? 't' : ''}">${x}<small>${t ? 'TARGET' : 'not'}</small></div>`;
+  }).join('');
+  document.getElementById('instrFoot').textContent = foot;
+  show('s-instr');
+}
+
+function abortable() { if (S.aborted) throw new Error('aborted'); }
+
+// Runs one block of trials on the absolute 2 s grid. Returns per-trial rows.
+async function runTrials({ n, seq, phase, block, feedback, cues = new Map() }) {
+  const stimEl = document.getElementById('stim'), box = document.getElementById('stimBox');
+  const cueEl = document.getElementById('cue');
+  let cueOff = Infinity;
+  const trialMs = CONFIG.stimMs + CONFIG.isiMs;
+  const resp = new Array(seq.length).fill(null);
+  let cur = -1, onsets = [];
+  const onKey = (e) => {
+    if (e.repeat || cur < 0 || resp[cur]) return;
+    const r = e.code === CONFIG.keys.match ? 'match' : e.code === CONFIG.keys.nomatch ? 'nomatch' : null;
+    if (!r) return;
+    resp[cur] = { r, t: e.timeStamp };
+    if (feedback) box.className = ((r === 'match') === seq[cur].isTarget) ? 'fb-ok' : 'fb-bad';
+  };
+  window.addEventListener('keydown', onKey);
+  show('s-stim'); stimEl.textContent = ''; box.className = '';
+  const start = now() + 50;
+  try {
+    for (let i = 0; i < seq.length; i++) {
+      const tOn = await waitUntil(start + i * trialMs);
+      abortable();
+      cur = i; box.className = ''; stimEl.textContent = seq[i].digit; onsets.push(tOn);
+      if (tOn >= cueOff) { cueEl.hidden = true; cueOff = Infinity; }
+      if (cues.has(i)) {
+        cueEl.textContent = CUE.text[cues.get(i)]; cueEl.hidden = false; cueOff = tOn + CUE.showMs;
+        log(tOn, phase, 'movement_cue', { block, n, trial: i + 1, detail: cues.get(i) });
+      }
+      await waitUntil(start + i * trialMs + CONFIG.stimMs);
+      stimEl.textContent = '';
+    }
+    await waitUntil(start + seq.length * trialMs);
+  } finally {
+    window.removeEventListener('keydown', onKey);
+    cueEl.hidden = true;
+  }
+  box.className = '';
+  const rows = seq.map((s, i) => {
+    const r = resp[i];
+    const correct = r ? ((r.r === 'match') === s.isTarget) : false;
+    const row = { block, n, trial: i + 1, digit: s.digit, is_target: s.isTarget ? 1 : 0,
+      response: r ? r.r : 'none', correct: correct ? 1 : 0, rt_ms: r ? (r.t - onsets[i]).toFixed(1) : '' };
+    log(onsets[i], phase, 'trial', row);
+    return row;
+  });
+  return { rows, tStart: onsets[0], tEnd: start + seq.length * trialMs };
+}
+
+async function timedPhase(phase, block, n, sec, render) {
+  const t = now(); render();
+  log(t, phase, 'phase_start', { block, n });
+  const tEnd = await waitUntil(t + sec * 1000);
+  log(tEnd, phase, 'phase_end', { block, n });
+  abortable();
+}
+
+function summarize(block, n, rows) {
+  const correct = rows.filter((r) => r.correct).length;
+  const hits = rows.filter((r) => r.is_target && r.response === 'match').length;
+  const fas = rows.filter((r) => !r.is_target && r.response === 'match').length;
+  const rts = rows.filter((r) => r.rt_ms !== '').map((r) => +r.rt_ms);
+  return { task_name: `task_${block}`, task_type: `${n}_back`, acc: +(correct / rows.length).toFixed(4),
+    n_correct: correct, n_trials: rows.length, n_targets: rows.filter((r) => r.is_target).length,
+    hits, false_alarms: fas, no_response: rows.filter((r) => r.response === 'none').length,
+    mean_rt_ms: rts.length ? (rts.reduce((a, b) => a + b, 0) / rts.length).toFixed(1) : '' };
+}
+
+function runTlx(block, n) {
+  const box = document.getElementById('tlxItems');
+  box.innerHTML = TLX.map(([k, name, q, lo, hi]) => `
+    <div class="tlx-item"><b>${name}</b> <span class="muted">${q}</span>
+      <input type="range" min="0" max="100" step="5" value="50" id="tlx-${k}">
+      <div class="tlx-anchors"><span>${lo}</span><span>${hi}</span></div></div>`).join('');
+  document.body.classList.remove('running');
+  show('s-tlx');
+  const t = now(); log(t, 'tlx', 'phase_start', { block, n });
+  return new Promise((resolve) => {
+    document.getElementById('btnTlx').onclick = () => {
+      const te = now();
+      const row = { participant: S.pid, session: S.sess, task_name: `task_${block}`, task_type: `${n}_back` };
+      TLX.forEach(([k]) => { row[k] = +document.getElementById(`tlx-${k}`).value; });
+      row.raw_tlx = (TLX.reduce((a, [k]) => a + row[k], 0) / TLX.length).toFixed(2);
+      S.tlx.push(row);
+      log(te, 'tlx', 'phase_end', { block, n, detail: `raw_tlx=${row.raw_tlx}` });
+      document.body.classList.add('running');
+      resolve();
+    };
+  });
+}
+
+// ---------------- Session flow ----------------
+async function session(opts) {
+  S.t0 = now();
+  log(S.t0, 'setup', 'app_start', { detail: `seed=${S.seed}; protocol=${opts.protocol}; order=${P.order.join('')}; cue_blocks=${P.cueBlocks.join('')}` });
+
+  const levelNames = P.levels.map((n) => `${n}-back`).join(', ').replace(/, ([^,]*)$/, ' or $1');
+  message(`<h1>Before we begin</h1>
+    <p>You will do a series of short memory tasks. Digits will appear one at a time in the middle of the screen.</p>
+    <p>For each digit, press <b>← (left arrow)</b> if it is a <b>target</b>, or <b>→ (right arrow)</b> if it is <b>not</b>.
+      What counts as a target depends on the task (${levelNames}), which is explained before each task.</p>
+    <p>Throughout the experiment please <b>stay seated, do not talk, and do not touch or adjust the sensors</b> on your forehead.</p>
+    ${P.cueBlocks.length ? '<p>Sometimes a blue <b>MOVE</b> prompt appears at the top. Do that movement once, then keep doing the task.</p>' : ''}
+    <p class="muted">Press Space to continue.</p>`);
+  log(now(), 'intro', 'phase_start');
+  log(await waitKey(['Space']), 'intro', 'phase_end');
+  abortable();
+
+  if (opts.practice) {
+    for (const n of P.levels) {
+      renderInstruction(n, 'Practice — you will see whether each answer was right (green) or wrong (red). Press Space to start.');
+      await waitKey(['Space']); abortable();
+      const rand = mulberry32(S.seed * 1000 + 900 + n);
+      const seq = makeSequence(n, CONFIG.practiceTrials, Math.round(CONFIG.practiceTrials * 0.3), rand);
+      log(now(), 'practice', 'phase_start', { n });
+      const { rows, tEnd } = await runTrials({ n, seq, phase: 'practice', block: 0, feedback: true });
+      log(tEnd, 'practice', 'phase_end', { n, detail: `acc=${summarize(0, n, rows).acc}` });
+    }
+    message(`<h1>Practice complete</h1><p>The real tasks will not show right/wrong feedback.</p>
+      <p class="muted">Operator: make sure the Open-Motion scan is RECORDING now, then press Space.</p>`);
+  } else {
+    message(`<h1>Ready</h1><p class="muted">Operator: make sure the Open-Motion scan is RECORDING now, then press Space.</p>`);
+  }
+  await waitKey(['Space']); abortable();
+  log(now(), 'setup', 'recording_confirmed');
+
+  if (opts.sync) {
+    show('s-tap');
+    const tap = document.getElementById('tap'), sub = document.getElementById('tapSub');
+    tap.textContent = ''; sub.textContent = 'Operator: firmly tap the sensor once each time TAP appears. Participant: stay still.';
+    let t = now() + 3000;
+    for (let i = 1; i <= CONFIG.syncTaps; i++) {
+      const tOn = await waitUntil(t); abortable();
+      tap.textContent = 'TAP'; beep();
+      log(tOn, 'sync', 'sync_tap', { trial: i });
+      await waitUntil(tOn + 700); tap.textContent = '';
+      t += CONFIG.syncTapIntervalSec * 1000;
+    }
+    await waitUntil(t);
+  }
+
+  for (let b = 0; b < P.order.length; b++) {
+    const block = b + 1, n = P.order[b];
+    await timedPhase('instruction', block, n, CONFIG.instructionSec[n],
+      () => renderInstruction(n, `Task ${block} of ${P.order.length}`));
+    await timedPhase('beep', block, n, CONFIG.beepSec, () => {
+      document.getElementById('fixText').textContent = 'Get ready';
+      document.getElementById('fixSub').textContent = ''; show('s-fix'); beep();
+    });
+    await timedPhase('rest', block, n, P.restSec[n], () => {
+      document.getElementById('fixText').textContent = '+';
+      document.getElementById('fixSub').textContent = ''; show('s-fix');
+    });
+    const seq = makeSequence(n, CONFIG.trialsPerBlock, CONFIG.targetsPerBlock, mulberry32(S.seed * 1000 + block));
+    const t = now();
+    log(t, 'task', 'phase_start', { block, n });
+    const { rows, tEnd } = await runTrials({ n, seq, phase: 'task', block, feedback: false, cues: cueSchedule(block) });
+    const sum = summarize(block, n, rows);
+    S.acc.push(sum);
+    log(tEnd, 'task', 'phase_end', { block, n, detail: `acc=${sum.acc}` });
+    backup();
+    if (opts.tlx) { await runTlx(block, n); abortable(); backup(); }
+  }
+  log(now(), 'setup', 'session_end');
+}
+
+function fileBase() { return `nback_${S.pid || 'anon'}_s${S.sess || '1'}${P === PROTOCOLS.short ? '_short' : ''}`; }
+function finish(title) {
+  document.body.classList.remove('running');
+  backup();
+  if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  document.getElementById('endTitle').textContent = title;
+  document.getElementById('endTable').innerHTML = S.acc.length ? `<table><tr><th>Task</th><th>Type</th><th>Accuracy</th><th>Hits</th><th>False alarms</th><th>No response</th><th>Mean RT (ms)</th></tr>${
+    S.acc.map((a) => `<tr><td>${a.task_name}</td><td>${a.task_type}</td><td>${a.acc}</td><td>${a.hits}/${a.n_targets}</td><td>${a.false_alarms}</td><td>${a.no_response}</td><td>${a.mean_rt_ms}</td></tr>`).join('')}</table>` : '';
+  show('s-end');
+}
+const ACC_COLS = ['task_name', 'task_type', 'acc', 'n_correct', 'n_trials', 'n_targets', 'hits', 'false_alarms', 'no_response', 'mean_rt_ms'];
+const TLX_COLS = ['participant', 'session', 'task_name', 'task_type', ...TLX.map((t) => t[0]), 'raw_tlx'];
+document.getElementById('dlEvents').onclick = () => download(`${fileBase()}_events.csv`, toCsv(S.events, EVENT_COLS));
+document.getElementById('dlAcc').onclick = () => download(`${fileBase()}_task_accuracy.csv`, toCsv(S.acc, ACC_COLS));
+document.getElementById('dlTlx').onclick = () => download(`${fileBase()}_nasa_tlx.csv`, toCsv(S.tlx, TLX_COLS));
+
+document.getElementById('btnRecover').onclick = () => {
+  let d = null;
+  try { d = JSON.parse(localStorage.getItem('tufts_nback_last')); } catch (_) {}
+  if (!d) { alert('No saved run found in this browser.'); return; }
+  Object.assign(S, { pid: d.pid, sess: d.sess, events: d.events, acc: d.acc, tlx: d.tlx });
+  finish('Recovered last run');
+};
+
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && document.body.classList.contains('running')) { S.aborted = true; }
+});
+
+const NOTES = {
+  full: 'Order 0123 1230 2301 3012, rest 20-40 s before each block, as in Tufts.',
+  short: 'Order 0 2 2 0 2 0 0 2, 20 s rest before each block. Blocks 2, 4, 5 and 7 show two MOVE prompts each (logged). NASA-TLX is switched off to save time.',
+};
+document.getElementById('protocol').onchange = (e) => {
+  document.getElementById('protocolNote').textContent = NOTES[e.target.value];
+  document.getElementById('optTlx').checked = e.target.value === 'full';
+};
+document.getElementById('protocolNote').textContent = NOTES.full;
+
+document.getElementById('btnStart').onclick = async () => {
+  S.pid = document.getElementById('pid').value.trim();
+  if (!S.pid) { alert('Enter a participant ID.'); return; }
+  S.sess = document.getElementById('sess').value.trim();
+  S.seed = parseInt(document.getElementById('seed').value, 10) || 0;
+  Object.assign(S, { events: [], acc: [], tlx: [], aborted: false });
+  const opts = { practice: document.getElementById('optPractice').checked,
+    sync: document.getElementById('optSync').checked, tlx: document.getElementById('optTlx').checked,
+    protocol: document.getElementById('protocol').value };
+  P = PROTOCOLS[opts.protocol];
+  try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch (_) {}
+  try { await document.documentElement.requestFullscreen(); } catch (_) {}
+  document.body.classList.add('running');
+  try {
+    await session(opts);
+    finish('Done. Thank you!');
+    download(`${fileBase()}_events.csv`, toCsv(S.events, EVENT_COLS));
+  } catch (err) {
+    if (err.message !== 'aborted') throw err;
+    log(now(), 'setup', 'aborted');
+    finish('Run stopped early (Esc). Partial data below.');
+  }
+};
+</script>
+</body>
+</html>

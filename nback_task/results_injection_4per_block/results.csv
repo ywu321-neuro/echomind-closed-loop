@@ -1,0 +1,161 @@
+seed,source,person,condition,auc,calibrated auc
+0,amy,Amy,"clean, filter off",1.0,1.0
+0,amy,Amy,"clean, filter on",1.0,1.0
+0,amy,Amy,"movements added, filter off",0.8518518518518519,0.8518518518518519
+0,amy,Amy,"movements added, filter on",1.0,1.0
+0,amy,Sophie,"clean, filter off",0.8,0.8
+0,amy,Sophie,"clean, filter on",0.8,0.8
+0,amy,Sophie,"movements added, filter off",0.8,0.8
+0,amy,Sophie,"movements added, filter on",0.8,0.8
+0,amy,Hazel,"clean, filter off",0.23333333333333334,0.7666666666666666
+0,amy,Hazel,"clean, filter on",0.2222222222222222,0.7777777777777778
+0,amy,Hazel,"movements added, filter off",0.26666666666666666,0.7333333333333334
+0,amy,Hazel,"movements added, filter on",0.25555555555555554,0.7444444444444445
+0,amy,Eliza,"clean, filter off",0.4222222222222222,0.5777777777777777
+0,amy,Eliza,"clean, filter on",0.47777777777777775,0.5222222222222223
+0,amy,Eliza,"movements added, filter off",0.5111111111111111,0.48888888888888893
+0,amy,Eliza,"movements added, filter on",0.48888888888888893,0.5111111111111111
+1,bruno,Amy,"clean, filter off",1.0,1.0
+1,bruno,Amy,"clean, filter on",1.0,1.0
+1,bruno,Amy,"movements added, filter off",0.8024691358024691,0.8024691358024691
+1,bruno,Amy,"movements added, filter on",1.0,1.0
+1,bruno,Sophie,"clean, filter off",0.8,0.8
+1,bruno,Sophie,"clean, filter on",0.8,0.8
+1,bruno,Sophie,"movements added, filter off",0.8666666666666667,0.8666666666666667
+1,bruno,Sophie,"movements added, filter on",0.7111111111111111,0.7111111111111111
+1,bruno,Hazel,"clean, filter off",0.23333333333333334,0.7666666666666666
+1,bruno,Hazel,"clean, filter on",0.2222222222222222,0.7777777777777778
+1,bruno,Hazel,"movements added, filter off",0.3888888888888889,0.6111111111111112
+1,bruno,Hazel,"movements added, filter on",0.21111111111111108,0.788888888888889
+1,bruno,Eliza,"clean, filter off",0.4222222222222222,0.5777777777777777
+1,bruno,Eliza,"clean, filter on",0.45555555555555555,0.5444444444444445
+1,bruno,Eliza,"movements added, filter off",0.36666666666666664,0.6333333333333333
+1,bruno,Eliza,"movements added, filter on",0.3888888888888889,0.6111111111111112
+2,dan,Amy,"clean, filter off",1.0,1.0
+2,dan,Amy,"clean, filter on",1.0,1.0
+2,dan,Amy,"movements added, filter off",0.9876543209876543,0.9876543209876543
+2,dan,Amy,"movements added, filter on",1.0,1.0
+2,dan,Sophie,"clean, filter off",0.8,0.8
+2,dan,Sophie,"clean, filter on",0.8,0.8
+2,dan,Sophie,"movements added, filter off",0.8111111111111111,0.8111111111111111
+2,dan,Sophie,"movements added, filter on",0.7111111111111111,0.7111111111111111
+2,dan,Hazel,"clean, filter off",0.23333333333333334,0.7666666666666666
+2,dan,Hazel,"clean, filter on",0.4,0.6
+2,dan,Hazel,"movements added, filter off",0.17777777777777776,0.8222222222222222
+2,dan,Hazel,"movements added, filter on",0.28888888888888886,0.7111111111111111
+2,dan,Eliza,"clean, filter off",0.4222222222222222,0.5777777777777777
+2,dan,Eliza,"clean, filter on",0.4888888888888889,0.5111111111111111
+2,dan,Eliza,"movements added, filter off",0.4444444444444445,0.5555555555555556
+2,dan,Eliza,"movements added, filter on",0.5,0.5
+3,eliza,Amy,"clean, filter off",1.0,1.0
+3,eliza,Amy,"clean, filter on",1.0,1.0
+3,eliza,Amy,"movements added, filter off",0.5185185185185186,0.5185185185185186
+3,eliza,Amy,"movements added, filter on",1.0,1.0
+3,eliza,Sophie,"clean, filter off",0.8,0.8
+3,eliza,Sophie,"clean, filter on",0.8,0.8
+3,eliza,Sophie,"movements added, filter off",0.7333333333333334,0.7333333333333334
+3,eliza,Sophie,"movements added, filter on",0.7888888888888889,0.7888888888888889
+3,eliza,Hazel,"clean, filter off",0.23333333333333334,0.7666666666666666
+3,eliza,Hazel,"clean, filter on",0.21111111111111108,0.788888888888889
+3,eliza,Hazel,"movements added, filter off",0.33333333333333337,0.6666666666666666
+3,eliza,Hazel,"movements added, filter on",0.4,0.6
+3,eliza,Eliza,"clean, filter off",0.4222222222222222,0.5777777777777777
+3,eliza,Eliza,"clean, filter on",0.4888888888888889,0.5111111111111111
+3,eliza,Eliza,"movements added, filter off",0.17777777777777776,0.8222222222222222
+3,eliza,Eliza,"movements added, filter on",0.5111111111111111,0.48888888888888893
+4,sophie,Amy,"clean, filter off",1.0,1.0
+4,sophie,Amy,"clean, filter on",1.0,1.0
+4,sophie,Amy,"movements added, filter off",0.37037037037037035,0.37037037037037035
+4,sophie,Amy,"movements added, filter on",1.0,1.0
+4,sophie,Sophie,"clean, filter off",0.8,0.8
+4,sophie,Sophie,"clean, filter on",0.8,0.8
+4,sophie,Sophie,"movements added, filter off",0.7,0.7
+4,sophie,Sophie,"movements added, filter on",0.7666666666666666,0.7666666666666666
+4,sophie,Hazel,"clean, filter off",0.23333333333333334,0.7666666666666666
+4,sophie,Hazel,"clean, filter on",0.2222222222222222,0.7777777777777778
+4,sophie,Hazel,"movements added, filter off",0.1333333333333333,0.8666666666666667
+4,sophie,Hazel,"movements added, filter on",0.19999999999999998,0.8
+4,sophie,Eliza,"clean, filter off",0.4222222222222222,0.5777777777777777
+4,sophie,Eliza,"clean, filter on",0.45555555555555555,0.5444444444444445
+4,sophie,Eliza,"movements added, filter off",0.4222222222222222,0.5777777777777777
+4,sophie,Eliza,"movements added, filter on",0.4111111111111111,0.5888888888888889
+5,amy,Amy,"clean, filter off",1.0,1.0
+5,amy,Amy,"clean, filter on",1.0,1.0
+5,amy,Amy,"movements added, filter off",0.7407407407407407,0.7407407407407407
+5,amy,Amy,"movements added, filter on",1.0,1.0
+5,amy,Sophie,"clean, filter off",0.8,0.8
+5,amy,Sophie,"clean, filter on",0.8,0.8
+5,amy,Sophie,"movements added, filter off",0.7555555555555555,0.7555555555555555
+5,amy,Sophie,"movements added, filter on",0.8,0.8
+5,amy,Hazel,"clean, filter off",0.23333333333333334,0.7666666666666666
+5,amy,Hazel,"clean, filter on",0.2222222222222222,0.7777777777777778
+5,amy,Hazel,"movements added, filter off",0.14444444444444443,0.8555555555555556
+5,amy,Hazel,"movements added, filter on",0.1333333333333333,0.8666666666666667
+5,amy,Eliza,"clean, filter off",0.4222222222222222,0.5777777777777777
+5,amy,Eliza,"clean, filter on",0.47777777777777775,0.5222222222222223
+5,amy,Eliza,"movements added, filter off",0.2777777777777778,0.7222222222222222
+5,amy,Eliza,"movements added, filter on",0.5,0.5
+6,bruno,Amy,"clean, filter off",1.0,1.0
+6,bruno,Amy,"clean, filter on",1.0,1.0
+6,bruno,Amy,"movements added, filter off",0.7407407407407408,0.7407407407407408
+6,bruno,Amy,"movements added, filter on",1.0,1.0
+6,bruno,Sophie,"clean, filter off",0.8,0.8
+6,bruno,Sophie,"clean, filter on",0.8,0.8
+6,bruno,Sophie,"movements added, filter off",0.8111111111111111,0.8111111111111111
+6,bruno,Sophie,"movements added, filter on",0.8111111111111111,0.8111111111111111
+6,bruno,Hazel,"clean, filter off",0.23333333333333334,0.7666666666666666
+6,bruno,Hazel,"clean, filter on",0.2222222222222222,0.7777777777777778
+6,bruno,Hazel,"movements added, filter off",0.18888888888888888,0.8111111111111111
+6,bruno,Hazel,"movements added, filter on",0.14444444444444443,0.8555555555555556
+6,bruno,Eliza,"clean, filter off",0.4222222222222222,0.5777777777777777
+6,bruno,Eliza,"clean, filter on",0.45555555555555555,0.5444444444444445
+6,bruno,Eliza,"movements added, filter off",0.5666666666666667,0.43333333333333335
+6,bruno,Eliza,"movements added, filter on",0.5111111111111112,0.4888888888888888
+7,dan,Amy,"clean, filter off",1.0,1.0
+7,dan,Amy,"clean, filter on",1.0,1.0
+7,dan,Amy,"movements added, filter off",1.0,1.0
+7,dan,Amy,"movements added, filter on",1.0,1.0
+7,dan,Sophie,"clean, filter off",0.8,0.8
+7,dan,Sophie,"clean, filter on",0.8,0.8
+7,dan,Sophie,"movements added, filter off",0.788888888888889,0.788888888888889
+7,dan,Sophie,"movements added, filter on",0.8333333333333334,0.8333333333333334
+7,dan,Hazel,"clean, filter off",0.23333333333333334,0.7666666666666666
+7,dan,Hazel,"clean, filter on",0.4,0.6
+7,dan,Hazel,"movements added, filter off",0.23333333333333334,0.7666666666666666
+7,dan,Hazel,"movements added, filter on",0.4222222222222222,0.5777777777777777
+7,dan,Eliza,"clean, filter off",0.4222222222222222,0.5777777777777777
+7,dan,Eliza,"clean, filter on",0.4888888888888889,0.5111111111111111
+7,dan,Eliza,"movements added, filter off",0.5777777777777777,0.4222222222222223
+7,dan,Eliza,"movements added, filter on",0.5333333333333333,0.4666666666666667
+8,eliza,Amy,"clean, filter off",1.0,1.0
+8,eliza,Amy,"clean, filter on",1.0,1.0
+8,eliza,Amy,"movements added, filter off",0.4567901234567901,0.4567901234567901
+8,eliza,Amy,"movements added, filter on",0.4444444444444444,0.4444444444444444
+8,eliza,Sophie,"clean, filter off",0.8,0.8
+8,eliza,Sophie,"clean, filter on",0.8,0.8
+8,eliza,Sophie,"movements added, filter off",0.5777777777777777,0.5777777777777777
+8,eliza,Sophie,"movements added, filter on",0.8111111111111111,0.8111111111111111
+8,eliza,Hazel,"clean, filter off",0.23333333333333334,0.7666666666666666
+8,eliza,Hazel,"clean, filter on",0.21111111111111108,0.788888888888889
+8,eliza,Hazel,"movements added, filter off",0.33333333333333337,0.6666666666666666
+8,eliza,Hazel,"movements added, filter on",0.1222222222222222,0.8777777777777778
+8,eliza,Eliza,"clean, filter off",0.4222222222222222,0.5777777777777777
+8,eliza,Eliza,"clean, filter on",0.4888888888888889,0.5111111111111111
+8,eliza,Eliza,"movements added, filter off",0.5888888888888889,0.4111111111111111
+8,eliza,Eliza,"movements added, filter on",0.5777777777777777,0.4222222222222223
+9,sophie,Amy,"clean, filter off",1.0,1.0
+9,sophie,Amy,"clean, filter on",1.0,1.0
+9,sophie,Amy,"movements added, filter off",0.9135802469135803,0.9135802469135803
+9,sophie,Amy,"movements added, filter on",1.0,1.0
+9,sophie,Sophie,"clean, filter off",0.8,0.8
+9,sophie,Sophie,"clean, filter on",0.8,0.8
+9,sophie,Sophie,"movements added, filter off",0.9333333333333333,0.9333333333333333
+9,sophie,Sophie,"movements added, filter on",0.7333333333333334,0.7333333333333334
+9,sophie,Hazel,"clean, filter off",0.23333333333333334,0.7666666666666666
+9,sophie,Hazel,"clean, filter on",0.2222222222222222,0.7777777777777778
+9,sophie,Hazel,"movements added, filter off",0.17777777777777776,0.8222222222222222
+9,sophie,Hazel,"movements added, filter on",0.15555555555555553,0.8444444444444444
+9,sophie,Eliza,"clean, filter off",0.4222222222222222,0.5777777777777777
+9,sophie,Eliza,"clean, filter on",0.45555555555555555,0.5444444444444445
+9,sophie,Eliza,"movements added, filter off",0.7333333333333333,0.2666666666666667
+9,sophie,Eliza,"movements added, filter on",0.45555555555555555,0.5444444444444445

@@ -1,0 +1,372 @@
+<title>Closed-Loop LIFU Pitch</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: one reading column; the loop runs as a wrapping row of stages; evidence as stacked findings with a "what it means" line. */
+:root {
+  --bg: #f5f7f9;
+  --surface: #ffffff;
+  --fg: #12171d;
+  --muted: #56606c;
+  --line: #d9dfe6;
+  --nir: #a8233a;      /* near-infrared light: Open-Motion */
+  --sono: #0d7480;     /* ultrasound: openLIFU */
+  --built: #0d7480;
+  --pilot: #8a5a00;
+  --proposed: #56606c;
+  --chip-bg: #eef2f5;
+  --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --body: "Source Sans 3", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1216; --surface: #151b21; --fg: #e7ebef; --muted: #9ba6b2; --line: #26303a;
+    --nir: #f0687d; --sono: #48bcc6; --built: #48bcc6; --pilot: #e2b04a; --proposed: #9ba6b2; --chip-bg: #1d252d;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1216; --surface: #151b21; --fg: #e7ebef; --muted: #9ba6b2; --line: #26303a;
+  --nir: #f0687d; --sono: #48bcc6; --built: #48bcc6; --pilot: #e2b04a; --proposed: #9ba6b2; --chip-bg: #1d252d;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 17px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 40px 80px;
+}
+main { max-width: 860px; margin: 0 auto; display: grid; gap: 56px; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.15; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3.1rem); font-weight: 700; letter-spacing: -0.01em; }
+h2 { font-size: 1.6rem; font-weight: 700; }
+h3 { font-size: 1.12rem; font-weight: 700; }
+p { margin: 0; max-width: 68ch; }
+a { color: var(--sono); }
+section { display: grid; gap: 18px; }
+.eyebrow { font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.lede { font-size: 1.25rem; line-height: 1.5; }
+.lede em { font-style: normal; color: var(--nir); font-weight: 600; }
+.lede strong { color: var(--sono); font-weight: 600; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; }
+.tag { font-family: var(--mono); font-size: 0.78rem; padding: 3px 9px; border-radius: 999px; background: var(--chip-bg); color: var(--muted); }
+.mono, .num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.links { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 0.95rem; }
+
+.elevator { border-left: 3px solid var(--nir); padding: 4px 0 4px 18px; font-size: 1.1rem; }
+
+.story { display: grid; gap: 12px; counter-reset: s; }
+.story > div { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 14px; }
+.story .k { font-family: var(--mono); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); padding-top: 3px; }
+@media (max-width: 520px) { .story > div { grid-template-columns: 1fr; gap: 2px; } }
+
+.loop { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.stage { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.stage .n { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); }
+.stage h3 { font-size: 1rem; }
+.stage p { font-size: 0.92rem; color: var(--muted); }
+.stage.om { border-top: 3px solid var(--nir); }
+.stage.lifu { border-top: 3px solid var(--sono); }
+.status { justify-self: start; font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.04em; text-transform: uppercase; padding: 2px 8px; border-radius: 4px; border: 1px solid currentColor; }
+.status.built { color: var(--built); }
+.status.pilot { color: var(--pilot); }
+.status.proposed { color: var(--proposed); border-style: dashed; }
+.loopnote { font-size: 0.92rem; color: var(--muted); }
+
+.choice { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.choice > div { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: grid; gap: 8px; min-width: 0; align-content: start; }
+.choice p { font-size: 0.95rem; }
+
+.concepts { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.concept { border-top: 1px solid var(--line); padding-top: 12px; display: grid; gap: 6px; min-width: 0; align-content: start; }
+.concept p { font-size: 0.97rem; }
+.concept .eg { color: var(--muted); font-size: 0.9rem; }
+
+.finding { display: grid; gap: 10px; padding: 18px 0; border-top: 1px solid var(--line); }
+.finding:last-child { border-bottom: 1px solid var(--line); }
+.finding-head { display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; justify-content: space-between; }
+.figs { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+.fig { display: grid; }
+.fig .num { font-size: 1.35rem; font-weight: 600; }
+.fig .lbl { font-size: 0.82rem; color: var(--muted); }
+.means { font-size: 0.97rem; }
+.means b { color: var(--sono); }
+.file { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); overflow-wrap: anywhere; }
+
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 0.94rem; min-width: 560px; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+tr:last-child td { border-bottom: 0; }
+
+.script { display: grid; gap: 14px; }
+.beat { display: grid; grid-template-columns: 5.5rem 1fr; gap: 14px; min-width: 0; }
+.beat .t { font-family: var(--mono); font-size: 0.8rem; color: var(--muted); padding-top: 3px; }
+.beat .say { min-width: 0; display: grid; gap: 4px; }
+.beat .cue { font-family: var(--mono); font-size: 0.76rem; color: var(--nir); }
+@media (max-width: 520px) { .beat { grid-template-columns: 1fr; gap: 2px; } }
+
+details { border-top: 1px solid var(--line); padding: 12px 0; }
+details:last-of-type { border-bottom: 1px solid var(--line); }
+summary { cursor: pointer; font-weight: 600; }
+summary:focus-visible { outline: 2px solid var(--sono); outline-offset: 3px; border-radius: 3px; }
+details p { margin-top: 8px; }
+
+ul.plain { margin: 0; padding-left: 1.1em; display: grid; gap: 6px; max-width: 68ch; }
+footer { font-size: 0.85rem; color: var(--muted); display: grid; gap: 6px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<main>
+  <header style="display:grid; gap:16px">
+    <div class="eyebrow">Neurotech Hack · Open-Motion × openLIFU</div>
+    <h1>Brain signals you can trust, stimulation you choose</h1>
+    <p class="lede">Wearable brain sensors are fooled by movement. We built a closed loop on <em>Open-Motion</em>, a wearable that reads blood flow through the forehead with light, that <strong>detects and rejects movement</strong>, reads how engaged the brain is, and lets the person choose: <strong>rest</strong>, or <strong>enhance</strong> with <em>openLIFU</em> ultrasound timed to when it is safe and useful. Built as a research platform for early Alzheimer’s.</p>
+    <div class="meta">
+      <span class="tag">6 people on Open-Motion</span>
+      <span class="tag">82 people from public datasets</span>
+      <span class="tag">785 nm light · 40 frames/s</span>
+    </div>
+    <div class="links"><a href="../Closed-Loop%20LIFU%20Deck_final_v3.pdf">Slide deck</a><a href="../demo/closed_loop_replay.html">Replay demo</a></div>
+  </header>
+
+  <section>
+    <div class="eyebrow">30-second version</div>
+    <p class="elevator">Every time you move, a wearable brain sensor sees what looks like a burst of brain activity. In our recordings, a sneeze, a nod or shaking raised the blood-flow reading in all five people. A system that reads cognitive state from these signals, and stimulates the brain based on them, gets fooled. We built a closed loop that catches movement every quarter second in people it has never seen, throws out the contaminated data, estimates engagement with a model trained on 68 people, and then lets the person choose to rest or to receive stimulation, only while they are still and engaged.</p>
+  </section>
+
+  <section>
+    <div class="eyebrow">The story</div>
+    <h2>Problem, build, choice, use</h2>
+    <div class="story">
+      <div><span class="k">Problem</span><p>Movement looks like brain activity. Non-invasive signals are noisy, and cognitive-state classifiers built on them are fooled by a sneeze or a head turn.</p></div>
+      <div><span class="k">What we built</span><p>A loop that detects and rejects movement artifacts, then reads engagement only from clean stretches of signal.</p></div>
+      <div><span class="k">Choice</span><p>After a short personal calibration, the person decides when engagement stays low: Enhance (stimulation only when still), Rest, or Ask for help. The system informs; it never decides for you.</p></div>
+      <div><span class="k">Use</span><p>A research platform for focused-ultrasound studies in early Alzheimer’s, where the clinic version adds seizure capture and a seizure watch. Personal cognitive enhancement is a longer-term direction.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">The system</div>
+    <h2>The closed loop, stage by stage</h2>
+    <div class="loop">
+      <div class="stage om"><span class="n">1 · sense</span><h3>Open-Motion</h3><p>Laser light in, cameras read what comes back. BFI = blood flow, BVI = blood volume.</p><span class="status built">hardware</span></div>
+      <div class="stage om"><span class="n">2 · trust</span><h3>Signal check</h3><p>Drop cameras with too little light; scale each person to their own baseline.</p><span class="status built">built</span></div>
+      <div class="stage om"><span class="n">3 · reject</span><h3>Movement check</h3><p>Rest, small or big movement, headset moved, every 0.25 s. Aborts on seizure-like shaking.</p><span class="status built">built · 5 people</span></div>
+      <div class="stage om"><span class="n">4 · read</span><h3>Engagement</h3><p>Resting vs engaged, only from 30 s windows with less than 1 s of movement.</p><span class="status pilot">68 public people · pilot</span></div>
+      <div class="stage lifu"><span class="n">5 · choose</span><h3>Rest or enhance</h3><p>Rest: monitor and suggest breaks. Enhance: stimulate only when still and engaged.</p><span class="status pilot">dry-run only</span></div>
+      <div class="stage lifu"><span class="n">6 · check</span><h3>Response readout</h3><p>Open-Motion measures whether stimulation changed blood flow.</p><span class="status proposed">proposed</span></div>
+    </div>
+    <p class="loopnote">Built = code that runs and is tested on data. Dry-run = the controller runs on real recordings and logs what it would do; no ultrasound was fired. Proposed = designed, not built.</p>
+  </section>
+
+  <section>
+    <div class="eyebrow">How it is used</div>
+    <h2>Calibrate first, then the person chooses</h2>
+    <div class="loop">
+      <div class="stage om"><span class="n">1 · about 3 minutes</span><h3>Calibrate movement</h3><p>Nine prompted movements, 20 s each: still, sneeze, head turn, nod, acted shaking, yawn, body shift, re-seating the headset, reading aloud. Builds a personal movement model: other people’s recordings plus this one.</p><span class="status built">repeat user: 58% → 70%</span></div>
+      <div class="stage om"><span class="n">2 · clinic only</span><h3>Capture seizures</h3><p>During clinic monitoring, seizures the care team confirms (for example on video-EEG) are labelled and added to the person’s model, so the alert learns how their seizures look on the sensor.</p><span class="status proposed">proposed</span></div>
+      <div class="stage om"><span class="n">3 · about 3 minutes</span><h3>Calibrate engagement</h3><p>One easy (0-back) and one hard (2-back) block, 80 s each, set which way the person’s reading moves with load.</p><span class="status built">2 of 4 people flipped</span></div>
+      <div class="stage lifu"><span class="n">4 · session</span><h3>Monitor and ask</h3><p>Movement is cut out before engagement is read. When engagement stays low for a minute, the person is asked what they want.</p><span class="status pilot">dry-run only</span></div>
+    </div>
+    <div class="choice">
+      <div><h3>Enhance</h3><p>openLIFU may stimulate in 10 s bursts for 2 minutes, only while the person is still. Any movement stops a burst; shaking locks the session.</p></div>
+      <div><h3>Rest</h3><p>No stimulation for 2 minutes; monitoring continues.</p></div>
+      <div><h3>Ask for help</h3><p>Messages the clinician or caregiver; no stimulation until they reply. For people with early Alzheimer’s, the choice can be made with a caregiver.</p></div>
+    </div>
+    <div class="choice">
+      <div><h3>Personal use</h3><p>Steps 1, 3 and 4, at home or at work. Shaking stops stimulation and locks the session, but there is no seizure diagnosis.</p></div>
+      <div><h3>Clinic (e.g. early Alzheimer’s)</h3><p>Adds step 2, and a seizure watch shown beside the engagement reading: an alert pages the care team. Staff fit and re-seat the headset.</p></div>
+    </div>
+    <p class="loopnote">All four steps play in the replay demo on real recordings (Amy, Sophie, Hazel, Eliza). “Repeat user” = one teammate who did the motion protocol three times: across the 4 movement states, accuracy on his other sessions was 58% with other people’s data only and 70% with his own calibration added; big movements found rose from 44% to 69% (motion_lifu/personalize.py). In the demo’s sessions, the movement check uses each person’s own calibration from the day before (Hazel had none).</p>
+  </section>
+
+  <section>
+    <div class="eyebrow">Concepts in plain words</div>
+    <h2>What you need to explain the results</h2>
+    <div class="concepts">
+      <div class="concept"><h3>BFI and BVI</h3><p>Open-Motion shines 785 nm light into the forehead. Moving blood blurs the grainy speckle pattern the camera sees: more blur means more flow (BFI). Blood absorbs light: less light back means more blood volume (BVI).</p><p class="eg">BFI tracked ultrasound-measured brain blood flow at R = 0.79 in Openwater’s validation study.</p></div>
+      <div class="concept"><h3>openLIFU</h3><p>Low-intensity focused ultrasound: sound waves aimed through the skull at one brain spot to nudge its activity, without surgery. A research platform, not an approved treatment.</p></div>
+      <div class="concept"><h3>Movement artifact</h3><p>When the head or headset moves, the light reaching the camera changes. That looks like a blood change but is the device being disturbed.</p></div>
+      <div class="concept"><h3>Detect and reject</h3><p>We find contaminated stretches and leave them out. We do not repair the signal; that would be a later step.</p></div>
+      <div class="concept"><h3>Engagement, not attention</h3><p>The workload model was trained on an n-back memory task. On our data it separates activity from rest, so we call it engagement.</p></div>
+      <div class="concept"><h3>Leave-one-person-out</h3><p>Train on everyone except one person, test on that person, repeat for everyone. It answers "will this work on someone new?"</p></div>
+      <div class="concept"><h3>Balanced accuracy and chance</h3><p>The average of "% right" for each class, so a common class like rest cannot inflate it. Chance is 50% for two classes, 33% for three, 25% for four.</p></div>
+      <div class="concept"><h3>Within a session, not across</h3><p>Putting the headset on again changes light levels more than any task does, and the device drifts as it warms up. So we compare only inside one recording, after removing the trend.</p></div>
+      <div class="concept"><h3>Public stand-ins</h3><p>No public Open-Motion data exists. At 785 nm, BVI follows total haemoglobin, which fNIRS datasets provide. BFI follows Doppler blood-flow velocity, which PhysioNet provides.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Evidence</div>
+    <h2>What we found, and what it means</h2>
+
+    <div class="finding">
+      <div class="finding-head"><h3>1 · Movement looks like brain activity</h3><span class="status built">5 / 5 people</span></div>
+      <div class="figs">
+        <div class="fig"><span class="num">+10%</span><span class="lbl">BFI during shaking</span></div>
+        <div class="fig"><span class="num">+9%</span><span class="lbl">BFI during headset adjustment</span></div>
+        <div class="fig"><span class="num">+7%</span><span class="lbl">BFI while talking</span></div>
+      </div>
+      <p class="means"><b>Means:</b> any cognitive-state reading, and any stimulation based on it, needs movement rejected first.</p>
+      <p class="file">motion_lifu/runs/event_signatures.png</p>
+    </div>
+
+    <div class="finding">
+      <div class="finding-head"><h3>2 · Movement is detected in people the model never saw</h3><span class="status built">leave-one-person-out</span></div>
+      <div class="figs">
+        <div class="fig"><span class="num">~99%</span><span class="lbl">rest vs moving</span></div>
+        <div class="fig"><span class="num">74%</span><span class="lbl">3 states (chance 33%)</span></div>
+        <div class="fig"><span class="num">63%</span><span class="lbl">4 states (chance 25%)</span></div>
+        <div class="fig"><span class="num">6 / 7</span><span class="lbl">shaking events caught</span></div>
+      </div>
+      <p class="means"><b>Means:</b> Open-Motion can be its own movement detector. Body and headset adjustments look like head movement from the forehead, so they get the same "stop" response. Rest vs moving is partly built in, because rest was defined from the signal.</p>
+      <p class="file">motion_lifu/runs/states_results.png · motion_lifu/states.py</p>
+    </div>
+
+    <div class="finding">
+      <div class="finding-head"><h3>3 · Engagement is readable at scale: 82 public participants</h3><span class="status built">public data</span></div>
+      <div class="figs">
+        <div class="fig"><span class="num">13 / 14</span><span class="lbl">people: flow up in 2-back (Doppler, +3%)</span></div>
+        <div class="fig"><span class="num">45–48 / 68</span><span class="lbl">people: volume up in 2-back</span></div>
+        <div class="fig"><span class="num">64–69%</span><span class="lbl">0 vs 2-back, new people (chance 50%)</span></div>
+      </div>
+      <p class="means"><b>Means:</b> the signal Open-Motion can measure carries mental load. Limiting the model to Open-Motion’s single wavelength cost nothing (64% vs 64% with full fNIRS); judging each block against the person’s own other blocks gives 69%. Scrambled labels give 51%.</p>
+      <p class="file">workload/results/physionet_tcd.png · workload/results/fnirs2mw_results.png</p>
+    </div>
+
+    <div class="finding">
+      <div class="finding-head"><h3>4 · On Open-Motion, the loop runs end to end</h3><span class="status pilot">1 person · 2 trials</span></div>
+      <div class="figs">
+        <div class="fig"><span class="num">+1.4 / +2.1 SD</span><span class="lbl">right BFI, task vs other blocks</span></div>
+        <div class="fig"><span class="num">12 / 12</span><span class="lbl">versions where rest scored least engaged</span></div>
+      </div>
+      <p class="means"><b>Means:</b> the movement check found the task switches by itself, and the task effect survived rejecting movement. The 68-person model separates activity from rest on Open-Motion, not yet task from scrolling.</p>
+      <p class="file">cog vs scroll/analysis/motion_flags.png · workload/results/transfer_openmotion.png</p>
+    </div>
+
+    <div class="finding">
+      <div class="finding-head"><h3>5 · N-back on Open-Motion: everyone felt the load; blood flow followed it in all four</h3><span class="status pilot">4 people · 1 session each</span></div>
+      <div class="figs">
+        <div class="fig"><span class="num">4 of 4</span><span class="lbl">rated mental demand rose at every level</span></div>
+        <div class="fig"><span class="num">2 of 4</span><span class="lbl">engagement score (68-person blood-volume model) rose at every level</span></div>
+        <div class="fig"><span class="num">4 of 4</span><span class="lbl">blood flow higher in 2/3-back than 0/1-back, also against the rests either side</span></div>
+      </div>
+      <p class="means"><b>Means:</b> Amy, Sophie, Hazel and Eliza each did 0-, 1-, 2- and 3-back for 80 s and rated each block; all four ratings rose. The public model’s engagement score, with no training on our data, rose at every level for Amy (0.29 → 0.76) and Sophie (0.30 → 0.59), fell for Hazel (0.64 → 0.44) and zigzagged for Eliza (0.38, 0.64, 0.31, 0.57), although Hazel’s and Eliza’s signals were the cleanest (1–11% flagged as moving). Two in four is in line with the 68-person data, where about a third of people go the other way, so <b>the loop should start with a short calibration</b> (one easy and one hard block). The most consistent signal was <b>blood flow (BFI)</b>: higher in the hard blocks in 4 of 4 people, both after removing the drift fitted on rest periods (+0.38, +0.55, +0.49, +0.44 SD) and against the average of the rests just before and after each block (+0.22, +0.21, +0.16, +0.52 SD). That matches the public blood-flow data (13 of 14 people), and suggests the engagement model should use blood flow, not only blood volume. It is a small effect we found while looking at several measures, so it needs a fresh test with shuffled block order. Heart rate was higher in the hard blocks than in the session’s rests in 4 of 4, but <b>not</b> against the rests right before and after (1 of 4), so that rise is most likely drift over time in the fixed order. Task accuracy could not be used: in the harder blocks most non-targets were marked as targets, which suggests the response keys were swapped or misunderstood.</p>
+      <p class="file">nback_task/analyze_levels.py · nback_task/compare_levels.py → nback_task/results_levels_compare.png</p>
+    </div>
+
+    <div class="finding">
+      <div class="finding-head"><h3>6 · Rejecting movement stops it flipping the engagement call</h3><span class="status pilot">semi-synthetic · 4 people</span></div>
+      <div class="figs">
+        <div class="fig"><span class="num">20% → 3%</span><span class="lbl">easy/hard calls flipped by a movement, filter off → on (2 per block)</span></div>
+        <div class="fig"><span class="num">31% → 6% · 37% → 12%</span><span class="lbl">with 4 and 6 movements per 80 s block</span></div>
+        <div class="fig"><span class="num">100%</span><span class="lbl">of added movements caught, by a check that never saw their source person</span></div>
+      </div>
+      <p class="means"><b>Means:</b> the n-back sessions had no prompted movements, so we added real ones (sneeze, head turn, nod, yawn, body shift, talking, cut from the 5 motion recordings) at random times, 10 placements, to the sessions of Amy, Sophie, Hazel and Eliza. In the windows containing a movement, the engagement score moved by 0.13 on average without the filter and 0.03 with it, and the easy/hard call flipped far less, in all four people. Over whole sessions, easy-vs-hard AUC was 0.79 clean; with movements added it fell to 0.76 / 0.70 / 0.69 (2 / 4 / 6 per block) and the filter gave 0.76 / 0.75 / 0.69: a gain at moderate movement, carried by Amy, none at the heaviest, where cutting removes too much signal. The filter costs 0.02 on clean data. Eliza’s reading did not separate easy from hard even when clean (0.58), so there was nothing to protect. Semi-synthetic: the movements are real but added, not performed during the task.</p>
+      <p class="file">nback_task/injection_test.py --per-block 2|4|6 · nback_task/plot_injection_summary.py → nback_task/results_injection_summary.png</p>
+    </div>
+
+    <div class="finding">
+      <div class="finding-head"><h3>7 · We caught our own false positive</h3><span class="status built">device lesson</span></div>
+      <div class="figs">
+        <div class="fig"><span class="num">r = 0.97</span><span class="lbl">BFI on a dim channel vs light level</span></div>
+        <div class="fig"><span class="num">d ≈ 12</span><span class="lbl">same task, different session</span></div>
+      </div>
+      <p class="means"><b>Means:</b> an early "left vs right brain region" difference was the headset sitting differently. Rules we now follow: drop channels below 10 light counts, compare only within a session, remove drift.</p>
+      <p class="file">openmotion data collection/cog vs scroll/analysis/channel_claims_check.png</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Application</div>
+    <h2>Why early Alzheimer’s</h2>
+    <ul class="plain">
+      <li><b>Seizures:</b> people with Alzheimer’s have a higher risk of seizures than others their age. Aborting on seizure-like activity, and alerting even in Rest mode, is central here.</li>
+      <li><b>Blood flow:</b> reduced brain blood flow is an early feature of the disease, and Open-Motion measures blood flow without surgery or a scanner.</li>
+      <li><b>Movement:</b> older patients fidget and shift more, so movement rejection is what keeps the readings usable.</li>
+      <li><b>Consent:</b> with cognitive decline, the patient and a caregiver choose Rest or Enhance together.</li>
+      <li><b>Status:</b> focused ultrasound for Alzheimer’s is being researched (the most advanced work opens the blood–brain barrier with MRI-guided ultrasound, a different setup). We offer the sensing, safety and timing layer such studies need, not a treatment.</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="eyebrow">Plan B</div>
+    <h2>A more practical first version for Alzheimer’s</h2>
+    <p>Less exciting, more realistic: a supervised clinic session with a fixed stimulation plan, where Open-Motion is the safety monitor and the outcome measure, not a brain-state reader.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Part</th><th>Closed-loop story (main pitch)</th><th>Practical version</th></tr></thead>
+        <tbody>
+          <tr><td>Where</td><td>Wherever the person is working or training</td><td>Clinic research visit, seated, staff present</td></tr>
+          <tr><td>When to stimulate</td><td>Asked when engagement stays low; the person chooses</td><td>Fixed protocol per visit (target planned on the patient’s MRI, as current LIFU studies do), several visits over weeks</td></tr>
+          <tr><td>Open-Motion’s job</td><td>Movement check + engagement reading + safety</td><td>Movement check and seizure abort only (our strongest result), plus a blood-flow readout before and after each visit</td></tr>
+          <tr><td>Outcome</td><td>Engagement during the session</td><td>Brain blood-flow response to a standard breath-hold at every visit (the challenge Openwater validated against Doppler, R = 0.79), tracked over weeks; memory tests outside the loop</td></tr>
+          <tr><td>Needs</td><td>Per-person calibration; engagement decoding that works in more people</td><td>Only what already works: movement detection on new people, validated blood-flow measurement</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:.95rem;color:var(--muted)">Why it is more practical: no at-home device, staff can re-seat the headset, and it relies on nothing that worked in only two of four people. Why it is less compelling: stimulation is not adaptive and the person makes no moment-to-moment choice. It is a natural first step: the same software in “Safety test” mode, with the closed loop added once engagement decoding holds up in more people. A measurement-only variant (monthly at-home blood-flow checks, no stimulation) could track progression even before any treatment.</p>
+  </section>
+
+  <section>
+    <div class="eyebrow">Pitch script · about 4:45, slide by slide (also in the deck’s speaker notes)</div>
+    <h2>What to say, slide by slide</h2>
+    <p style="font-size:.95rem;color:var(--muted)">Arc: the vision and your choice → the catch (movement in noisy non-invasive signals) → our loop → live demo → why you can trust it → day to day and in the clinic → honesty and next. <b>For a 3-minute slot (about 3:10):</b> skip slides 4, 9, 10, 13 and 14 and keep them for Q&amp;A (on slide 3 add “every movement raised the blood-flow reading in all five people we recorded”), and keep the demo to 30 s: the session prompt and the seizure check-in.</p>
+    <div class="script">
+      <div class="beat"><span class="t">0:00 · 20s</span><div class="say"><span class="cue">Slide 1 · cover</span><p>Imagine a headband that notices when your focus is slipping, and then asks you what you want to do about it. Not decides for you: asks. We are ECHOMIND: Amy, Sophie, Eliza and Burcu. We built a closed-loop system on Openwater’s Open-Motion and openLIFU that monitors your cognitive state and gives you the free will to choose: enhance your brain with focused ultrasound, or rest.</p></div></div>
+      <div class="beat"><span class="t">0:20 · 25s</span><div class="say"><span class="cue">Slide 2 · you decide (day to day)</span><p>Here is what that looks like day to day. You are forty minutes into studying. Open-Motion, a light-based sensor on your forehead, has seen your engagement stay low for a full minute. So instead of acting on its own, it asks you. Enhance: openLIFU gives short bursts of focused ultrasound, only while you are still. Rest: no stimulation, take a break. Or ask for help: it messages a clinician or caregiver. The system informs; you decide. In a clinic, a person with early Alzheimer’s makes the same choice with a caregiver.</p></div></div>
+      <div class="beat"><span class="t">0:45 · 20s</span><div class="say"><span class="cue">Slide 3 · the catch</span><p>But there is a catch that every non-invasive brain sensor shares. The signals are noisy, and the loudest noise is you, moving. A sneeze, a nod, shifting in your chair: each changes the light the sensor reads, and it looks exactly like brain activity. A classifier gets fooled, and a stimulator built on it would fire at exactly the wrong moment. So our real problem: how do you read someone’s cognitive state through movement nobody can avoid?</p></div></div>
+      <div class="beat"><span class="t">1:05 · 15s</span><div class="say"><span class="cue">Slide 4 · movement in the data</span><p>We measured it. Five people did a movement protocol on Open-Motion, and every kind of movement pushed the blood-flow reading up: shaking by 10 percent, a headset adjustment by 9, talking by 7, in all five people. For comparison, hard mental work raised brain blood flow by only about 3 percent in public Doppler data.</p></div></div>
+      <div class="beat"><span class="t">1:20 · 15s</span><div class="say"><span class="cue">Slide 5 · the loop</span><p>So we built the loop around that problem. Open-Motion senses blood flow and volume. A signal check drops dark channels. A movement check classifies every quarter second, and cuts movement out before engagement is read. Then you choose, and openLIFU acts; in our build, in dry-run mode. Let me show you.</p></div></div>
+      <div class="beat"><span class="t">1:35 · 50s</span><div class="say"><span class="cue">Slide 6 · live demo (open the replay)</span><p>This is Sophie. Step one: nine prompted movements, about three minutes, build her personal movement model. Step three: an easy and a hard block set which way her engagement reading moves. Now her session: engagement low for a minute, so it asks her: enhance, rest, or ask for help. She picks Enhance: bursts only start while she is still, and any movement stops them within a quarter second. Now switch to Clinic. Step two: Sophie simulates a seizure. Stimulation would stop within half a second, and five seconds later the seizure watch asks: are you OK? In the clinic it also pages the care team. Real Open-Motion data through our controller, dry-run: no ultrasound fired.</p></div></div>
+      <div class="beat"><span class="t">2:25 · 15s</span><div class="say"><span class="cue">Slide 7 · movement check on new people</span><p>Why trust what you just saw? First, the movement check works on people it never saw: trained on four, tested on the fifth, it separates rest from movement about 99 percent of the time and caught acted seizure-like shaking in 6 of 7 events. And three minutes of your own calibration helps: on a teammate who did the protocol three times, accuracy went from 58 to 70 percent.</p></div></div>
+      <div class="beat"><span class="t">2:40 · 20s</span><div class="say"><span class="cue">Slide 8 · rejecting movement matters</span><p>Second, rejecting movement is what keeps the brain reading honest. We added real movements, sneezes, nods, head turns, to real n-back sessions from four of us. Without the filter, a movement flipped the easy-versus-hard call in one window in five. With it, one in thirty. And every added movement was caught.</p></div></div>
+      <div class="beat"><span class="t">3:00 · 15s</span><div class="say"><span class="cue">Slide 9 · public data</span><p>Third, where the engagement reading comes from. No public Open-Motion data exists, so we trained on 68 people from a public fNIRS dataset, using only the signal Open-Motion measures. It predicts workload in new people as well as the full research system, and in a second dataset brain blood flow rose under load in 13 of 14 people.</p></div></div>
+      <div class="beat"><span class="t">3:15 · 20s</span><div class="say"><span class="cue">Slide 10 · four of us on Open-Motion</span><p>Then we tested it on ourselves: four of us did the same n-back on Open-Motion. Everyone rated it harder at every level. The public model tracked that in two of four, with no training on our data. People differ, which is exactly why the loop starts by calibrating to you. And blood flow rose with the load in all four.</p></div></div>
+      <div class="beat"><span class="t">3:35 · 15s</span><div class="say"><span class="cue">Slide 11 · day to day vs clinic</span><p>So here is how it is used. Day to day, at home or at work, three steps: calibrate movement, calibrate engagement, then sessions where you choose. In the clinic, the care team adds one more: seizures captured during monitoring go into the patient’s model, and a seizure watch sits right beside the cognitive feedback.</p></div></div>
+      <div class="beat"><span class="t">3:50 · 15s</span><div class="say"><span class="cue">Slide 12 · early Alzheimer’s</span><p>Why early Alzheimer’s? Patients have a higher risk of seizures, brain blood flow changes early in the disease, and older patients move more, so rejecting movement is what makes the readings usable at all. And the choice to enhance, rest or ask for help stays with the patient and their caregiver.</p></div></div>
+      <div class="beat"><span class="t">4:05 · 15s</span><div class="say"><span class="cue">Slide 13 · a practical first version</span><p>If adaptive stimulation is a step too far for a first trial, the same system works today in a simpler role: a supervised clinic visit with a fixed stimulation plan, where Open-Motion is the movement and seizure safety monitor and measures blood-flow response to a breath-hold, visit after visit.</p></div></div>
+      <div class="beat"><span class="t">4:20 · 10s</span><div class="say"><span class="cue">Slide 14 · honesty</span><p>We stayed honest with ourselves: an early left-versus-right brain finding was the headset sitting differently. And our seizure detection is not there yet: it read one new simulated seizure as the headset moving, which is why the clinic version calibrates on real captured seizures.</p></div></div>
+      <div class="beat"><span class="t">4:30 · 15s</span><div class="say"><span class="cue">Slide 15 · next</span><p>Next: a live test with prompted movements, real seizure data from the clinic, and a water-tank test with openLIFU before any human. Brain signals you can trust, stimulation you choose. Thank you.</p></div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Judge questions</div>
+    <h2>Likely questions and straight answers</h2>
+    <div>
+      <details><summary>Does rejecting movement actually improve the cognitive-state reading?</summary><p>In a semi-synthetic test, yes for the moment-to-moment reading: real movements added to four real n-back sessions flipped the easy/hard call in 20% of the affected windows without the filter and 3% with it (31% vs 6%, 37% vs 12% with more movement), and every added movement was caught. Over whole sessions the gain is smaller (easy vs hard AUC 0.70 → 0.75 with 4 movements per block; no gain at 2 or 6), because cutting also removes signal. A live test with prompted movements is next.</p></details>
+      <details><summary>Why let people choose? Isn’t stimulation to "enhance" risky or unethical?</summary><p>That is why the choice is built in. Rest never stimulates. Enhance only stimulates within safety rules the person can see. In patients, consent is per session and shared with a caregiver. We make no claim that stimulation improves cognition; this is a research platform.</p></details>
+      <details><summary>Is it attention you measure?</summary><p>Mental workload, or engagement. The model was trained on an n-back memory task and, on our recordings, separates activity from rest. We don’t claim to measure attention specifically.</p></details>
+      <details><summary>The engagement score only tracked difficulty in 2 of 4 people. Doesn’t that sink it?</summary><p>It is in line with the public data: in 68 people, about two thirds had more blood volume under load and a third went the other way. A single fixed rule can’t fit everyone, so the loop needs a short per-person calibration, an easy and a hard block, before it reads engagement. Blood flow was more consistent (higher in the hard blocks in all four), which points to adding it to the model. With four people these are leads to test, not results.</p></details>
+      <details><summary>Isn’t the forehead signal mostly scalp, not brain?</summary><p>Partly, and concentration can change scalp blood flow too. Openwater’s study matched BFI to brain blood flow measured by Doppler (R = 0.79), but we don’t claim region-specific brain activity.</p></details>
+      <details><summary>Did you stimulate anyone?</summary><p>No. The controller runs in dry-run mode on real recordings and logs what it would do. The next step before any person is a water-tank test.</p></details>
+      <details><summary>Was the seizure detector tested on real seizures?</summary><p>No, on acted shaking from 5 people. It shows the sensor sees whole-body shaking; clinical seizures need clinical data. On a new simulated seizure (Sophie, 30 s, a recording no model was trained on), stimulation stopped 0.5 s after onset, but the model read the shaking as the headset moving (the sensor visibly shifted), so no seizure alert fired. That is why the clinic version calibrates on seizures the care team captures. It also over-triggers: aborting after 1 s of shaking-like signal catches all 7 acted shakes, but also fired on other movements in 4 of 7 motion recordings and once during a still rest in Hazel’s n-back session. Waiting 3 s removes the false alarm at rest but catches only 4 of 7. A false abort costs a restart, not harm, so we keep 1 s and plan a shaking-specific feature or staff confirmation.</p></details>
+      <details><summary>Could the ultrasound interfere with the optical sensor?</summary><p>Possibly; ultrasound can disturb speckle. The loop alternates measuring and stimulating, which the burst-and-wait controller already supports.</p></details>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Limits and next steps</div>
+    <h2>What’s missing, in order</h2>
+    <ul class="plain">
+      <li>Run the movement-prompted n-back (Protocol: Short) live, with shuffled block order and the device warmed up for 3 minutes, to confirm the semi-synthetic filter result and retest the blood-flow lead.</li>
+      <li>Make the seizure alert trustworthy: it missed Sophie’s new simulated seizure (read as the headset moving, though stimulation stopped in 0.5 s) and false-alarmed in 2 of 4 n-back sessions. A rhythm (3–8 Hz) feature did not separate shaking from other movement, and counting “headset moved” as shaking would false-alarm 1–11 times per session. Needs more shaking examples, a dedicated motion sensor, or clinic-captured seizures. Non-convulsive seizures, common in Alzheimer’s, are out of reach of a movement check.</li>
+      <li>Test personal calibration on more people: so far one repeat user (58% → 70%).</li>
+      <li>Calibrate the movement check on real task sessions: it flagged 10–66% of each n-back block, partly from an irregular pulse (Amy’s first minutes), which it reads as movement. Prompted movements give the ground truth to set its sensitivity, and a separate signal-quality check would tell “bad signal” from “moving”.</li>
+      <li>Check the other n-back app’s key instructions: in the harder blocks both participants marked most non-targets as targets.</li>
+      <li>More people on the motion protocol, with shuffled event order and switch times typed into the notes.</li>
+      <li>A quality-check report on every recording: light per channel, drift, temperature, movement share.</li>
+      <li>Run the controller against openLIFU in a water tank before any human sonication.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <span>Data: Tufts fNIRS2MW (Huang et al., NeurIPS 2021, CC-BY-4.0) · PhysioNet mental-fnirs 1.0 · Openwater validation study (Neurophotonics 2024).</span>
+    <span><a href="https://tufts-hci-lab.github.io/code_and_datasets/fNIRS2MW.html">fNIRS2MW</a> · <a href="https://www.physionet.org/content/mental-fnirs/1.0/">PhysioNet mental-fnirs</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10923543/">Openwater validation</a></span>
+  </footer>
+</main>

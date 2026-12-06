@@ -1,0 +1,29 @@
+# Everything in this folder stays private unless listed below. Raw Open-Motion recordings,
+# event logs, third-party data and code (public datasets, the Openwater app clone, sample scans)
+# and draft decks are deliberately left out.
+/*
+!/.gitignore
+!/README.md
+!/LICENSE
+!/requirements.txt
+!/motion_lifu/
+!/nback_task/
+!/workload/
+!/demo/
+!/pitch/
+!/Closed-Loop LIFU Deck_final_v3.pptx
+!/Closed-Loop LIFU Deck_final_v3.pdf
+
+# from the data folder, only the derived analysis of the scroll / task / rest recordings
+!/openmotion data collection/
+/openmotion data collection/*
+!/openmotion data collection/cog vs scroll/
+/openmotion data collection/cog vs scroll/*
+!/openmotion data collection/cog vs scroll/analysis/
+
+__pycache__/
+*.pyc
+.DS_Store
+.pytest_cache/
+.~*
+~$*
